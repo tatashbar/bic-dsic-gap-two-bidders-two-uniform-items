@@ -1,0 +1,14 @@
+pieces: 625
+M1 allocations in [0,1]^2: True; zero piece present: True; prices >= 0: True ; symmetric in the items: True ; distinct pieces: True
+   denominators of q: [1, 1600, 2000, 2500, 3200, 4000, 5000, 8000, 10000, 16000, 20000, 40000, 80000, 9765625, 19531250, 39062500, 62500000, 78125000, 125000000, 156250000, 250000000, 312500000, 625000000, 1250000000] ; largest denominator of a price: 1250000000
+M2 sum of areas == 1: True ; cells of positive area: 599 ; areas identical to the file: True
+M3 cell vertices below the envelope: 0 ; cells whose centre has another maximiser: 0
+   interim utility at the corner (0,0): 0 (u is nondecreasing, so u >= 0 everywhere)
+M4 item 1: 189 distinct values of q; interim probability of winning, mean 0.428172 (must be <= 1/2);
+      set form: least slack 6.206794e-06 at level q >= 78687/80000 (measure 0.032442): OK
+      threshold form on [0,1): least gap 6.206794e-06 at t = 0.967558: OK
+M4 item 2: 189 distinct values of q; interim probability of winning, mean 0.428172 (must be <= 1/2);
+      set form: least slack 6.206794e-06 at level q >= 78687/80000 (measure 0.032442): OK
+      threshold form on [0,1): least gap 6.206794e-06 at t = 0.967558: OK
+M5 revenue = 0.892190753704 ; equal to the file's rational: True
+   revenue - 0.890560 > 0: True ; revenue - 0.882351585 = 0.009839 ; revenue - 0.8919 = 0.000291

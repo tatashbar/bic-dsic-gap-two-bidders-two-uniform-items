@@ -1,0 +1,62 @@
+# Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap
+
+Tohid Atashbar. Version 1.0, November 2026. Preliminary draft; not yet peer reviewed.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| `paper/auction2_paper.pdf` | The paper (10 pages). |
+| `paper/auction2_paper.tex`, `paper/numbers.tex` | LaTeX source; every number of the paper is in `numbers.tex`. Build with `pdflatex auction2_paper.tex`, run twice (with MiKTeX add `--disable-installer`). |
+| `verification/` | Certificates, verifiers, the programs that found the certificates, saved outputs, and a README with one command per theorem. |
+| `LICENSE` | Licences: CC BY 4.0 for the paper and data, MIT for code. |
+| `.zenodo.json` | Metadata for the archived release. |
+
+## The statements, in plain words
+
+The setting is the standard test case of multi-item auction design: two bidders, two items, each bidder's value for each item drawn independently and uniformly from [0, 1], and a bidder who gets both items values them at the sum. The seller may randomise and may keep items. Selling the two items separately by optimal single-item auctions earns 5/6.
+
+1. **The Bayesian benchmark.** If truthful bidding only has to be a Bayes–Nash equilibrium, the largest achievable expected revenue lies between 0.892506228 and 0.894537330.
+2. **A strict gap.** If truthful bidding has to be a dominant strategy, revenue cannot exceed 0.884476380. So Bayesian auctions earn at least 0.008029 more than dominant-strategy auctions in this test case. Both sides use the same participation rule (no bidder ever loses from taking part, whatever happens, and bidders never receive money).
+3. **A method.** Each bound is a certificate that a short program checks in exact rational arithmetic: a finite menu with exact cell areas, an explicit allocation rule found by an exact maximum-flow computation, a conversion to ex-post participation that keeps revenue unchanged, and a duality inequality stated on the continuum for the upper bound.
+4. **A reconciliation.** A published numerical value of the Bayesian benchmark (about 0.8808) agrees, to the printed precision, with the value our programme gives when winning probabilities are restricted to five levels; with all levels allowed the value is about 0.8937. That the published computation used five levels is our inference.
+
+The exact revenue-optimal dominant-strategy auction for this test case remains an open problem; this work does not solve it.
+
+## Status of each claim
+
+| Claim | Status |
+|---|---|
+| Bayesian lower bounds 0.890560178, 0.892190753, 0.892506228 | Certified by exact rational arithmetic and re-verified by an independently written program. The allocation rule is built and re-checked exactly for all three menus. |
+| Bayesian upper bound 0.894537330 | Certified by exact rational arithmetic and re-verified by an independently written program; the proof is in the paper. |
+| Dominant-strategy upper bound 0.884476380 | The duality inequality is proved in the paper (it is due to J. Fang). The dual witness, 32 rational coefficients, is data from J. Fang's public repository. Its hypotheses are checked exactly; the integral is bounded in exact integer arithmetic with upward rounding. A second, independently written program re-evaluates it in floating point with upward padding and gives 0.884472053. |
+| Conversion to ex-post participation | Proved in the paper (two lines). |
+| Explanation of the published value 0.8808 | A floating-point reproduction; that the published run used five levels is an inference, not stated in that paper. |
+| Comparison with the published bound 0.8919 of Jiang, Parkes and Wang | Our lower bound exceeds 0.89195, the largest number that rounds to the printed value, by 0.000556. Their bound is published; it was not recomputed or verified here. |
+| Comparison with the bound 0.882352 claimed in J. Fang's preprint | Conditional on that preprint, which is not peer reviewed; not verified here. |
+
+Checks made: every certificate was re-verified by an independently written program, and the proofs were checked step by step in independent AI-assisted readings. These checks relied on the same AI system and may share blind spots. **The paper has not yet been peer reviewed.**
+
+## What is not established
+
+- The exact Bayesian optimum and the optimal Bayesian auction itself (the menus are numerical objects; no characterisation of the optimal mechanism is claimed), and the exact dominant-strategy optimum (the open problem).
+- A separation in which every object is ours: the dominant-strategy side uses either J. Fang's witness (evaluated here) or the published number of Jiang, Parkes and Wang (not verified here).
+- Novelty beyond a bounded literature search. Searched: Yao (EC 2017), Zuo (arXiv 1711.10922), Tang and Wang (arXiv 1603.00562), Liu, Liu and Wang (arXiv 2610.11051), Jiang, Parkes and Wang (arXiv 2606.10112), J. Fang's repository, Kolesnikov, Sandomirskiy, Tsyvinski and Zimin (arXiv 2203.06837), arXiv listings since 2022, and code search on GitHub. Not searched: the works citing Yao, Zuo and Kolesnikov et al. one by one; Google Scholar; conference proceedings of 2018–2026 other than through arXiv listings.
+
+## Material by others
+
+`verification/programs_B/fang_stream_manifest.json` is an unmodified copy of `certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/manifest.json` from https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates (commit fb8a1222446c0543bd9f875b142ccbc32c3c1833), © 2026 Jiarui Fang, licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). No code from that repository is included or used. See `verification/NOTICE.md`.
+
+## How this work was carried out
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+
+## Licence
+
+The paper, the certificates and the other data and text are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The programs in `verification/` are licensed under the MIT License. See `LICENSE`.
+
+## How to cite
+
+T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.0, 2026.
+
+The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.

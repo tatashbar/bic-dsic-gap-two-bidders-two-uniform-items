@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Either way the fonts are scalable and embedded. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{%
+  % default fonts: take the footnote star and the list bullet from the math fonts, which are scalable
+  \DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}%
+  \DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OB}{\mathrm{OPT}_{\mathrm{B}}}
+\newcommand{\OD}{\mathrm{OPT}_{\mathrm{D}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\input{numbers}
+\emergencystretch=3em
+
+\title{Bayesian auctions earn strictly more than dominant-strategy auctions\\
+for two bidders and two uniform items: a certified gap}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1, 28 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two additive bidders compete for two items; the four values are independent and uniform on
+$[0,1]$. This is the standard benchmark of multi-item auction design, and its revenue-optimal
+dominant-strategy auction is unknown. We study the same benchmark under Bayesian incentive
+compatibility and prove three things. (i) The optimal Bayesian revenue $\OB$ satisfies
+$\Lbest\le\OB\le\Ubic$. (ii) It strictly exceeds the optimal dominant-strategy revenue $\OD$:
+$\OB-\OD\ge\GapOwnBest$, with the same participation condition (ex post, for every realisation,
+with nonnegative payments) on both sides. The upper bound on $\OD$ used here, $\OD\le\Ustream$, is
+obtained from a dual witness published by J.~Fang, through a duality inequality that we re-prove
+and an evaluation that we carry out ourselves. The gap also follows, with a smaller margin, from
+the upper bound published by Jiang, Parkes and Wang alone. (iii) All bounds in (i) and (ii) are
+certificates in exact rational arithmetic that short independent programs verify: a finite menu
+with exact cell areas, an explicit ex-post allocation rule obtained by an exact maximum flow, a
+revenue-preserving passage from interim to ex-post participation, and a duality inequality
+stated on the continuum for the upper bound. Strict gaps between the two notions were known for
+finitely supported distributions (Yao; Zuo) and for one family that is uniform on two separated
+intervals (Yao), but not for values uniform on an interval. As a by-product we reconcile a
+published numerical value of the Bayesian benchmark, $\Rkstz$, with ours: it agrees, to the
+printed precision, with the value of a five-level restriction of the supply constraint in our
+programme; that the published computation used five levels is our inference. The results have
+not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+Myerson's theorem gives the revenue-optimal auction for one item, and there the Bayesian and the
+dominant-strategy optimum coincide. With several items and several bidders neither optimum is
+known in general, and the two can differ. The smallest standard instance is the one of this
+paper: two additive bidders, two items, four independent $U[0,1]$ values. For dominant-strategy
+auctions it is an explicit open problem \cite{GK18,JPW26,bench}; the best published bounds are a
+strategy-proof mechanism with revenue about $0.876$ (\cite{GemNet}, as reported in
+\cite{JPW26}) and the upper bound $\Ujpw$ of Jiang, Parkes and Wang \cite{JPW26}; a preprint of
+Fang \cite{Fang26} claims an explicit mechanism with revenue $0.876514$ and an upper bound
+$0.882352$.
+
+We do not improve these bounds. We determine, to within $0.0021$, what a seller can earn when
+truthful bidding is only required to be a Bayes--Nash equilibrium, and show that this is strictly
+more.
+
+\begin{theorem}[Bayesian benchmark]\label{thm:bracket}
+For two additive bidders and two items with i.i.d.\ $U[0,1]$ values,
+\[
+\Lbest\ \le\ \OB\ \le\ \Ubic .
+\]
+The lower bound is attained by an explicit auction that is Bayesian incentive compatible,
+individually rational ex post for every realisation of its randomness, and has nonnegative
+payments.
+\end{theorem}
+
+\begin{theorem}[Separation]\label{thm:sep}
+In the same instance $\OD\le\Ustream$, hence
+\[
+\OB-\OD\ \ge\ \GapOwnBest ,
+\]
+and already the simplest auction of Section~\ref{sec:lower}, with $167$ menu entries and
+revenue at least $\Lmenu$, gives $\OB-\OD\ge\GapOwn$. Both optima are taken over randomised auctions that may withhold items, are
+individually rational ex post and have nonnegative payments; they differ only in the incentive
+requirement.
+\end{theorem}
+
+Selling the items separately by two optimal single-item auctions earns $\Rsep$ under either
+requirement, so the Bayesian optimum is between $1.0710$ and $1.0735$ times that value.
+
+\paragraph{What is used from others, and what is conditional.} The bound $\OD\le\Ustream$ rests on
+a polynomial dual witness (32 rational coefficients) taken from Fang's public repository
+\cite{Fang26}. The duality inequality in which it is used is elementary and is re-proved in
+Section~\ref{sec:stream}; the integral is evaluated by our own programs. Nothing else of that
+preprint is used in Theorem~\ref{thm:sep}. Two further comparisons are stated separately because
+they rest on numbers we did not verify: with Fang's headline bound $\OD\le 0.882352$ the gap would
+be at least $0.010154$; and against the published bound $\Ujpw$ of \cite{JPW26}, which we did
+not recompute, our best auction is ahead by $\GapJpwRound$ even if the printed value has been
+rounded down (Section~\ref{sec:sep}).
+
+\paragraph{Related work.} Yao \cite{Yao17} computed both optima exactly for two items and i.i.d.\
+values on two points and showed that they coincide exactly when selling separately is optimal;
+the gap is $2\%$ for values $\{1,2\}$ with equal probabilities, and the same gap holds for the
+uniform distribution on $[a,a+1]\cup[2a,2a+1]$ for large $a$. Zuo \cite{Zuo17} gives, for finite
+supports, a necessary and sufficient condition for the two optima to coincide, and for i.i.d.\
+values and at least three bidders shows that this happens only when selling separately is
+optimal. Tang and Wang \cite{TW17} separate the two notions for items that are negatively
+correlated within a bidder. Liu, Liu and Wang \cite{LLW26} solve the dominant-strategy problem for
+i.i.d.\ two-point values with any numbers of bidders and items. None of these covers values
+uniform on $[0,1]$. Kolesnikov, Sandomirskiy, Tsyvinski and Zimin \cite{KSTZ22} study exactly our
+Bayesian problem: they prove a strong duality theorem and the reduction to a single-bidder
+problem with a majorisation constraint that we use, and report a numerical value; Section
+\ref{sec:kstz} reconciles that value with ours. For one bidder the optimum is due to Manelli and
+Vincent \cite{MV06}, with duality proofs in \cite{DDT17,GK18}; our upper bound is a two-bidder
+version of the relaxation of \cite{GK18}.
+
+\section{The model and the two problems}\label{sec:model}
+
+Bidder $b\in\{1,2\}$ has type $x_b=(x_{b1},x_{b2})$, uniform on $X=[0,1]^2$; the two types are
+independent; a bidder who receives a set of items values it at the sum of the corresponding
+coordinates. A (direct) auction consists of allocation probabilities $a_{b,i}(x_1,x_2)\in[0,1]$
+with $a_{1,i}+a_{2,i}\le1$ for each item $i$ (the seller may keep an item) and of payments. Revenue
+is the expected sum of payments.
+
+\emph{Problem (D).} The auction is dominant-strategy incentive compatible (truthful reporting is
+optimal for each bidder whatever the other reports, in expectation over the auction's own
+randomness), individually rational at every profile, and payments are nonnegative. This is the
+benchmark of \cite{JPW26,bench}. Its value is $\OD$. Whether individual rationality in (D) is
+required for every realisation or only in expectation over the auction's own randomness does not
+matter below: Theorem~\ref{thm:stream} holds under the weaker requirement, and the argument of
+Proposition~\ref{prop:E}, applied profile by profile, shows that the two versions have the same
+value.
+
+\emph{Problem (B).} Truthful reporting is a Bayes--Nash equilibrium, the auction is individually
+rational ex post for every realisation of its randomness, and payments are nonnegative. Its
+value is $\OB$.
+
+Every auction feasible for (D) is Bayesian incentive compatible with nonnegative interim utility,
+so by Proposition~\ref{prop:E} below it can be turned into an auction feasible for (B) with the
+same revenue; hence $\OD\le\OB$. The usual Bayesian problem asks for individual rationality only
+at the interim stage; Proposition~\ref{prop:E} shows that this makes no difference to the value
+when payments are nonnegative, and our upper bound holds for that weaker requirement.
+
+\paragraph{Reduced forms.} Averaging an auction with its mirror image (bidders exchanged)
+preserves feasibility in either problem and the revenue, so we consider symmetric auctions. For
+such an auction let $q_i(x)$ and $p(x)$ be a bidder's interim probability of receiving item $i$
+and interim payment, and $u(x)=q(x)\cdot x-p(x)$.
+
+\begin{lemma}\label{lem:reduced}
+\textup{(a)} Bayesian incentive compatibility and interim individual rationality hold if and only
+if $u$ is convex, $u\ge0$ and $q(x)\in\partial u(x)$ for all $x$; then $q=\nabla u$ almost
+everywhere and the revenue is $2\int_X (x\cdot\nabla u-u)\dd x$.
+
+\textup{(b)} For every measurable $A\subseteq X$ and each item $i$,
+$2\int_A q_i\dd x\le 1-(1-|A|)^2$. Consequently, for every $t\in[0,1]$,
+\begin{equation}\label{eq:thr}
+\int_X (q_i(x)-t)^+\dd x\ \le\ \tfrac12(1-t)^2=\int_0^1 (s-t)^+\dd s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) is the standard envelope argument \cite{RC98}. (b) $2\int_Aq_i$ is the probability that item
+$i$ goes to a bidder whose type lies in $A$ (the auction is symmetric and the two bidders cannot
+both receive it). That can happen only if some bidder's type lies in $A$, an event of probability
+$1-(1-|A|)^2$. For
+\eqref{eq:thr} take $A=\{q_i>t\}$ and $\alpha=|A|$:
+$\int (q_i-t)^+=\int_A q_i-t\alpha\le \alpha-\alpha^2/2-t\alpha\le (1-t)^2/2$.
+\end{proof}
+
+Part (b) is the easy direction of Border's theorem \cite{Border91}. Its converse (a function
+satisfying the inequality for all $A$ is the interim allocation of a feasible rule) is not needed
+below: for our auctions the rule is constructed explicitly.
+
+\begin{proposition}[Ex-post participation at the same revenue]\label{prop:E}
+Let an auction be Bayesian incentive compatible, and for a given bidder let $q$ be her interim
+allocation, $p$ her interim payment and $u=q\cdot x-p\ge0$. Charge this bidder, when she reports
+$x$, instead the amount
+\[
+\rho(x)\cdot(\text{sum of the reported values of the items she actually receives}),\qquad
+\rho(x)=\frac{p(x)}{q(x)\cdot x},
+\]
+and the amount $p(x)$ if $q(x)\cdot x=0$. The new auction has the same interim allocation and
+interim payment for every report, hence the same incentives and revenue; a truthful bidder's
+realised utility is $(1-\rho(x))$ times the value of what she receives, which is nonnegative; and
+payments are nonnegative if $p\ge0$.
+\end{proposition}
+\begin{proof}
+For a report $x$ the expected payment is $\rho(x)\sum_i x_iq_i(x)=p(x)$, whatever the true type.
+Since $u(x)\ge0$ we have $p(x)\le q(x)\cdot x$, so $\rho(x)\le1$; if $q(x)\cdot x=0$ then
+$p(x)\le0$: she pays nothing (or is paid), and her realised utility is nonnegative whatever she
+receives.
+\end{proof}
+
+\section{The lower bound: a finite menu}\label{sec:lower}
+
+A \emph{menu} is a finite set of triples $(q^k_1,q^k_2,\pi^k)$ with $q^k\in[0,1]^2$ and
+$\pi^k\ge0$, containing $(0,0,0)$. It defines
+\[
+u(x)=\max_k\,(q^k\cdot x-\pi^k),\qquad x\in X,
+\]
+a convex nonnegative function. Let $R_k$ be the cell on which piece $k$ is the maximum; the cells
+are convex polygons that cover $X$ and overlap in sets of measure zero. A bidder of type $x\in R_k$
+is assigned the interim allocation $q^k$ and the interim payment $\pi^k$. By
+Lemma~\ref{lem:reduced}(a) no report, on or off any grid, does better than the truth: the
+incentive argument takes place on the continuum.
+
+\begin{lemma}[Explicit allocation rule]\label{lem:flow}
+Fix an item $i$. Let $v_1>\dots>v_r$ be the distinct values of $q^k_i$ over the cells of positive
+area and $\mu_c$ the total area of the cells with $q^k_i=v_c$. Suppose there are numbers
+$\alpha(c,c')\ge0$ with
+\[
+\alpha(c,c')+\alpha(c',c)\le1\quad\text{and}\quad \sum_{c'}\mu_{c'}\,\alpha(c,c')=v_c
+\quad\text{for all } c,c'.
+\]
+Then the rule ``item $i$ goes to bidder~1 with probability $\alpha(c(x_1),c(x_2))$ and to bidder~2
+with probability $\alpha(c(x_2),c(x_1))$'', where $c(x)$ is the class of the cell of $x$, never
+allocates the item with total probability above one and has interim allocation exactly $q_i$.
+\end{lemma}
+The proof is immediate. The numbers $\alpha$ solve a transportation problem; with integer data it
+is a maximum-flow problem, solved in exact integer arithmetic, and the solution is then checked
+against the three displayed conditions from scratch.
+
+\begin{theorem}\label{thm:L}
+There is a menu with $167$ pieces, rational entries with denominators dividing $10^5$, such that
+\textup{(1)} the areas of its cells are rationals summing to exactly $1$;
+\textup{(2)} for each item numbers $\alpha$ as in Lemma~\ref{lem:flow} exist and are given
+explicitly; \textup{(3)} its revenue $2\sum_k|R_k|\,\pi^k$ equals a rational number
+$\LmenuLong$. Consequently $\OB\ge\Lmenu$. The same holds for a menu with $625$ pieces and
+revenue $\LfineLong$, and for a menu with $538$ pieces and revenue $\LbestLong$; hence
+$\OB\ge\Lbest$.
+\end{theorem}
+\begin{proof}
+The three menus, their cells and the numbers $\alpha$ are in the files listed in
+Section~\ref{sec:verify}. For each menu, (1)--(3), Lemma~\ref{lem:flow} and
+Proposition~\ref{prop:E} give an auction feasible for (B) with the stated revenue.
+\end{proof}
+
+The first two menus were read off from the solution of the linear programme of
+Section~\ref{sec:upper}; the third was obtained by maximising revenue directly over convex
+piecewise-linear interim utilities on a triangulated $24\times24$ grid. All three were then
+rounded to rationals and, where the supply test failed by rounding, scaled down slightly. Since
+the allocation rules are explicit, Border's theorem is not used; the supply condition
+\eqref{eq:thr}, which the certificates also verify for every $t$, is the reason such rules
+exist.
+
+\paragraph{How the certificate is checked.} The cells are obtained by exact half-plane clipping.
+A separate verifier does not recompute them: it checks that each listed cell is a convex polygon
+in $X$, that its own piece is the maximum of all pieces at each of its vertices (both sides are
+affine, so this holds on the cell), and that the areas sum to $1$. Two distinct pieces agree only
+on a line, so the listed cells are the true ones up to measure zero. The supply condition is
+tested for \emph{every} $t$: between consecutive values of $q_i$ the difference of the two sides
+of \eqref{eq:thr} is a convex quadratic, minimised exactly. No numerical integration and no
+floating-point number enters; floating point was used only to propose the menus. The least slack in \eqref{eq:thr} on $[0,1)$ is
+$1.986\times10^{-4}$ for the first menu, $6.2\times10^{-6}$ for the second and
+$5.9\times10^{-6}$ for the third.
+
+\section{The upper bound for the Bayesian problem}\label{sec:upper}
+
+\begin{theorem}\label{thm:U}
+Let $N,K\ge1$, $h=1/N$, and let $a_{i,j}$ $(0\le i\le N,\ 0\le j<N)$ and $f_0,\dots,f_K$ be real
+numbers such that
+\begin{enumerate}
+\item[\textup{(U1)}] $a_{0,j}\le0$ and $a_{N,j}\ge1$ for all $j$;
+\item[\textup{(U2)}] $(a_{i+1,j}-a_{i,j})+(a_{j+1,i}-a_{j,i})\le 3h$ for all $0\le i,j<N$;
+\item[\textup{(U3)}] $f_0=0$, $f_1\ge0$ and $f_{k+1}-2f_k+f_{k-1}\ge0$ for $0<k<K$.
+\end{enumerate}
+Put $z_{i,j}=\max_{0\le k\le K}(a_{i,j}\,k/K-f_k)$. Then every symmetric auction that is Bayesian
+incentive compatible and interim individually rational has revenue at most
+\[
+4\Bigl[h^2\sum_{j=0}^{N-1}\Bigl(\tfrac12 z_{0,j}+\sum_{i=1}^{N-1}z_{i,j}+\tfrac12 z_{N,j}\Bigr)
++\frac1K\Bigl(\sum_{k=1}^{K-1}f_k+\tfrac12 f_K\Bigr)\Bigr].
+\]
+\end{theorem}
+\begin{proof}
+Let $u$ be the interim utility; it is convex, nonnegative and Lipschitz with
+$\nabla u\in[0,1]^2$, and the revenue is $2\int_X(x\cdot\nabla u-u)$.
+
+\emph{Step 1.} Integration by parts gives
+$\int_X x\cdot\nabla u=\int_0^1u(1,x_2)\dd x_2+\int_0^1u(x_1,1)\dd x_1-2\int_Xu$.
+
+\emph{Step 2.} Let $c_1$ be the function which on the cell $[ih,(i+1)h]\times[jh,(j+1)h)$ is
+linear in $x_1$ with the values $a_{i,j}$ and $a_{i+1,j}$ at the two ends and does not depend on
+$x_2$, and let $c_2(x_1,x_2)=c_1(x_2,x_1)$. On each cell $c=(c_1,c_2)$ is affine with divergence
+$[(a_{i+1,j}-a_{i,j})+(a_{j+1,i}-a_{j,i})]/h\le3$, and the normal component of $c$ is continuous
+across interior cell boundaries. Integrating by parts cell by cell,
+\[
+\int_X\nabla u\cdot c=\int_{x_1=1}uc_1-\int_{x_1=0}uc_1+\int_{x_2=1}uc_2-\int_{x_2=0}uc_2
+-\int_Xu\,\mathrm{div}\,c .
+\]
+
+\emph{Step 3.} Subtracting,
+$\int_X(x\cdot\nabla u-u)-\int_X\nabla u\cdot c
+=\int_{x_1=1}u(1-c_1)+\int_{x_2=1}u(1-c_2)+\int_{x_1=0}uc_1+\int_{x_2=0}uc_2
++\int_Xu(\mathrm{div}\,c-3)\le0$, by $u\ge0$, (U1) and (U2).
+
+\emph{Step 4.} Let $\varphi$ be the piecewise-linear function on $[0,1]$ with
+$\varphi(k/K)=f_k$. By (U3) it is convex and nondecreasing with $\varphi(0)=0$, and
+$\varphi(s)=\sum_k m_k(s-k/K)^+$ with $m_k\ge0$. With
+$\varphi^*(\gamma)=\max_{s\in[0,1]}(\gamma s-\varphi(s))$ we have
+$c_i\,\partial_iu\le\varphi(\partial_iu)+\varphi^*(c_i)$ pointwise.
+
+\emph{Step 5.} By \eqref{eq:thr} and the representation of $\varphi$,
+$\int_X\varphi(\partial_iu)\le\int_0^1\varphi=\frac1K(\sum_{k=1}^{K-1}f_k+\frac12f_K)$.
+
+\emph{Step 6.} $\varphi^*$ is convex and $c_1$ is linear in $x_1$ on each cell, so the integral of
+$\varphi^*(c_1)$ over a cell is at most $h^2$ times the mean of its values at the two ends; and
+$\varphi^*(\gamma)=\max_k(\gamma k/K-f_k)$ because $s\mapsto\gamma s-\varphi(s)$ is concave and
+piecewise linear. Summing over cells gives the first bracket; $\int\varphi^*(c_2)$ is the same
+number.
+
+\emph{Step 7.} Revenue $=2\int(x\cdot\nabla u-u)\le2\int(c_1\partial_1u+c_2\partial_2u)
+\le 4[\int_X\varphi^*(c_1)+\int_0^1\varphi]$.
+\end{proof}
+
+The theorem is stated on the continuum: no passage from a grid of types to the continuum is
+involved. Convexity of $u$ is not used. With $N=K=32$ and rational data with denominator
+$10^{10}$ the bound evaluates to an exact rational below $\Ubic$; this proves the upper bound in
+Theorem~\ref{thm:bracket}. The data were found by solving, in floating point, the linear programme
+that minimises the bound subject to (U1)--(U3), and then rounding and repairing; the verifier
+only checks (U1)--(U3) and evaluates the formula. As tests of the method, the same programme with
+the supply terms removed reproduces the one-bidder optimum $(12+2\sqrt2)/27$ of \cite{MV06}, and
+its one-item version reproduces Myerson's $5/12$.
+
+\section{An upper bound for the dominant-strategy problem}\label{sec:stream}
+
+The following inequality is the first layer of the certificate in \cite{Fang26} (``stream weak
+duality''). We give its proof because it is the only property of that work that
+Theorem~\ref{thm:sep} uses.
+
+\begin{theorem}[Fang]\label{thm:stream}
+Let $F^0(x,y)=\frac{3r^2-1}{2r^2}(x,y)$ with $r=\max(x,y)$, and for every opponent type
+$w\in X$ let $G(\cdot\,;w)$ be a vector field on $X$ that is divergence free and has zero
+normal component on the four sides, with $G$ jointly $C^1$ in $(v,w)\in X\times X$. Then every auction feasible for \textup{(D)}, even with
+individual rationality required only in expectation over its own randomness, has revenue at most
+\[
+\int_{X\times X}\sum_{i=1,2}\max\bigl(0,\;F_i(v_1;v_2),\;F_i(v_2;v_1)\bigr)\dd v_1\dd v_2,
+\qquad F(v;w)=F^0(v)+G(v;w).
+\]
+\end{theorem}
+\begin{proof}
+Fix a bidder and the other's report $w$. Her utility $u$ is convex and Lipschitz on $X$ with
+gradient $a\in[0,1]^2$ (her allocation), $u(0)\ge0$, and her payment is $v\cdot\nabla u-u$.
+Write $v=r\omega$ with $\omega$ on the two outer sides $\{\max(\omega_1,\omega_2)=1\}$ (total
+length $2$) and $r\in[0,1]$; the area element is $r\dd r\dd\omega$. Then
+$F^0\cdot\nabla u\;r=\frac{3r^2-1}{2}\frac{\mathrm d}{\mathrm dr}u(r\omega)$ and an integration by
+parts in $r$ gives
+$\int_XF^0\cdot\nabla u=\int_{\rm outer}u+u(0)-3\int_Xu$.
+On the other hand $\int_X(v\cdot\nabla u-u)=\int_{\rm outer}u-3\int_Xu$ by the divergence
+theorem. So the expected payment equals $\int_XF^0\cdot a-u(0)$. Moreover
+$\int_XG\cdot\nabla u=0$ by the hypotheses on $G$. Hence the expected payment is at most
+$\int_XF(v;w)\cdot a(v;w)\dd v$. Summing over the two bidders, integrating over the opponent,
+and using $a_{1,i},a_{2,i}\ge0$, $a_{1,i}+a_{2,i}\le1$ gives the claim.
+\end{proof}
+
+\paragraph{The witness and its evaluation.} In \cite{Fang26}, $G=(\partial_y\psi,-\partial_x\psi)$
+with $\psi=x(1-x)y(1-y)A(x,y,z,w)$, where $A$ is a polynomial of degree $4$ with $32$ rational
+coefficients, antisymmetric under $(x,y,z,w)\mapsto(y,x,w,z)$. Any such $\psi$ satisfies the
+hypotheses, and the antisymmetry makes the two items contribute equally, so that
+\[
+\OD\ \le\ 2\int_{[0,1]^4}\max\bigl(0,f(x,y,z,w),f(z,w,x,y)\bigr),\qquad
+f=F^0_1(x,y)+\partial_y\psi(x,y,z,w).
+\]
+We take the $32$ coefficients as data, verify the hypotheses in exact arithmetic, and bound the
+integral from above with two separately written programs of our own. In radial charts
+$(x,y)=(s,st)$ or $(st,s)$ for both types the integrand, multiplied by the Jacobian, is the
+maximum of $0$ and two polynomials on $[0,1]^4$. The first program writes them in Bernstein
+form, rounds every coefficient and every subdivision average upward, and bounds the integral
+over a box by its volume times the mean of $\max(0,\cdot,\cdot)$ of the coefficients; with
+$60{,}004$ boxes and integer arithmetic it certifies $\OD\le\Ustream$. The second program,
+written separately as a check, also uses Bernstein coefficients but works in floating point
+with upward padding: where the coefficients decide which of the three terms is the maximum on a
+box it integrates that polynomial exactly (the integral is the volume times the mean of the
+coefficients), elsewhere it uses the same bound and bisects the boxes with the largest slack. With
+$15{,}000$ bisections per chart it gives $\OD\le\Urecheck$. Fang's own figure for
+this layer is $0.885758$; his preprint goes on to a stronger bound by further arguments that we
+did not verify.
+
+\section{The separation}\label{sec:sep}
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Lower bound for $\OB$ & Upper bound for $\OD$ & Difference $\ge$\\
+\midrule
+$\Lmenu$ (167 pieces) & $\Ustream$ (Thm.~\ref{thm:stream}, our evaluation) & $\GapOwn$\\
+$\Lfine$ (625 pieces) & $\Ustream$ & $\GapOwnFine$\\
+$\Lbest$ (538 pieces) & $\Ustream$ & $\GapOwnBest$\\
+\midrule
+$\Lbest$ & $0.89195$ (bound $\Ujpw$ printed in \cite{JPW26}; see text) & $\GapJpwRound$\\
+$\Lbest$ & $0.882351585\ldots$ (claimed in \cite{Fang26}, unverified) & $0.010154$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three lines prove Theorem~\ref{thm:sep}. In each of them the lower bound is an exact
+rational, truncated, and the upper bound is an exact rational, rounded up. The participation
+requirement is the same on both sides by Proposition~\ref{prop:E}.
+
+The fourth line compares our best auction with the upper bound published in \cite{JPW26}. That
+bound is printed as $\Ujpw$; the largest number that rounds to this value is $0.89195$, and our
+lower bound exceeds it by $\GapJpwRound$. So the separation also follows from our lower bound
+and the published bound alone, without any object from \cite{Fang26}. The status of this line is
+different from that of the first three: the bound of \cite{JPW26} is published, but we did not
+recompute or verify it. The fifth line is conditional on an unreviewed preprint.
+
+The upper bound $\Ubic$ for $\OB$ plays no role in the separation. It shows that the best
+auction of Section~\ref{sec:lower} is within $0.0021$ of the best Bayesian revenue.
+
+\section{Reconciliation with a published numerical value}\label{sec:kstz}
+
+Kolesnikov et al.\ \cite{KSTZ22} consider exactly problem (B) with interim participation, in the
+reduced form of Lemma~\ref{lem:reduced}, and report that for two bidders the optimal mechanism
+``increases the revenue by $5.7\%$'' over selling separately, that is, about $\Rkstz$. Our
+certified auction earns more than that, and it is a feasible point of their continuum problem.
+There is no conflict with their theorems. Their numerical scheme (their Appendix~E.2) replaces
+the majorising distribution $U[0,1]$ of the supply constraint by $M$ buckets, with atoms at the
+bucket means; this restricts the feasible set, and their Proposition~18 bounds the resulting
+loss, under the conditions stated there, by a term of order $M^{-2}$. Imposing the same restriction in the linear programme of
+Section~\ref{sec:upper} gives, in floating point:
+
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$M$ & 3 & 4 & 5 & 6 & 8 & 12 & 24 & no restriction\\
+\midrule
+value & 0.8556 & 0.8738 & 0.8805--0.8808 & 0.8851 & 0.8892 & 0.8922 & 0.8941 & 0.8950\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These values are computed on the type grid $N=24$ (program \texttt{repro\_levels.py}); they are
+the values of the dual programme at that resolution, comparable with one another but not with
+Theorem~\ref{thm:bracket}, which is why the last entry exceeds $\Ubic$. The value for $M=5$
+agrees with theirs to the printed precision, and no other $M$ does. Their
+paper does not state the number of buckets used, so that it was five is our inference. Jiang,
+Parkes and Wang \cite{JPW26} had already noted that these numerics are neither a rigorous upper
+nor a rigorous lower bound for the continuum.
+
+\section{Verification, status and what is not established}\label{sec:verify}
+
+\paragraph{Files.} The folder \texttt{verification/} of the accompanying repository contains
+the certificates and one command per theorem (see its \texttt{README}). Its subfolder
+\texttt{programs\_A} holds the certificates, the programs that found them and their verifiers;
+\texttt{programs\_B} holds a second set of programs written independently of the first.
+{\small
+\begin{itemize}
+\item Theorem~\ref{thm:L}. Certificates (menu, cells, areas and revenue as exact rationals):\\
+\texttt{cert\_lower\_N16.json}, \texttt{cert\_lower\_N32\_s9992.json},
+\texttt{cert\_lower\_PL24b\_s.json}.\\
+Verifier: \texttt{verify\_lower.py}.\\
+A second, independently written verifier: \texttt{verify\_cert.py}.\\
+Explicit allocation rules: \texttt{expost\_rule.json}, \texttt{expost\_rule\_N32.json},\\
+\texttt{expost\_rule\_PL24b.json}, built by \texttt{exact\_expost.py}.
+\item Theorem~\ref{thm:U}. Certificate: \texttt{cert\_upper\_N32.json}.\\
+Verifier: \texttt{verify\_upper.py}. Second verifier: \texttt{verify\_upper\_own.py}.
+\item Theorem~\ref{thm:stream} and the bound $\OD\le\Ustream$. Data from \cite{Fang26}:
+\texttt{fang\_stream\_manifest.json}.\\
+Evaluation: \texttt{stream\_check.py}, with result \texttt{stream\_bound.json}.\\
+Separate re-evaluation: \texttt{stream\_recheck.py}.
+\end{itemize}}
+
+\paragraph{Status of each claim.}
+\begin{itemize}
+\item Lower bounds $\Lmenu$, $\Lfine$ and $\Lbest$: certified by exact rational arithmetic; each
+certificate verified by two programs written independently of each other; the explicit
+allocation rule built by exact maximum flow and re-checked exactly for all three menus, so that
+Theorem~\ref{thm:L} does not rely on Border's theorem.
+\item Upper bound $\Ubic$: certified by exact rational arithmetic and two independent verifiers;
+the proof of Theorem~\ref{thm:U} is given above.
+\item Bound $\OD\le\Ustream$: the duality inequality is proved above; the hypotheses on the
+witness are checked exactly; the integral bound is computed in exact integer arithmetic with
+upward rounding by one program ($\Ustream$), and re-evaluated by a second, separately written
+program in floating point with upward padding ($\Urecheck$).
+\item Proposition~\ref{prop:E}: proved above.
+\item The explanation of the value $\Rkstz$: a floating-point reproduction and an inference.
+\item External, not verified by us: the bound $0.882352$ of \cite{Fang26} (an unreviewed preprint
+with a public certificate) and the bound $\Ujpw$ of \cite{JPW26}.
+\end{itemize}
+
+\paragraph{Not established.}
+\begin{itemize}
+\item The exact value of $\OB$, and the optimal Bayesian auction itself: the menus are numerical
+objects with $167$ to $625$ pieces, and no characterisation of the optimal mechanism is claimed
+or suggested.
+\item The exact value of $\OD$, which remains the open problem.
+\item A separation in which every object is ours: the dominant-strategy side uses either Fang's
+witness, evaluated by us, or the published number of \cite{JPW26}, not verified by us.
+\item The second evaluation of the bound for $\OD$ ($\Urecheck$) is in floating point with
+padding, without directed rounding; only the first ($\Ustream$) is exact.
+\item Review: the proofs and programs have been checked by independent AI-assisted readings and
+independently written programs only; the results have not yet been peer reviewed.
+\item Novelty beyond a bounded literature search. Searched: \cite{Yao17}, \cite{Zuo17},
+\cite{TW17}, \cite{LLW26}, \cite{JPW26}, \cite{Fang26}, \cite{KSTZ22}, arXiv listings, and code
+search on GitHub. Not searched: the works citing \cite{Yao17}, \cite{Zuo17} and \cite{KSTZ22}
+one by one; Google Scholar; conference proceedings of 2018--2026 other than through arXiv
+listings.
+\end{itemize}
+
+\paragraph{How this work was carried out.} This work was carried out by the author with
+extensive use of the AI system Claude (Anthropic), under the author's direction and step-by-step
+guidance. The author chose the problem, directed the work at each stage, decided which results
+to pursue, set the standards of verification, and required independent re-derivations, exact
+computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and
+to draft the text. For ideation and for checks the
+author uses Anthropic's Claude models and his own tool, Economic Modeling Studio (``The
+Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}. Each certificate was re-verified
+by an independently written program, and the proofs were checked step by step in independent
+AI-assisted readings; these checks relied on the same AI system and may therefore share blind
+spots. The author is responsible for the content and for any errors. The results have not yet
+been peer reviewed.
+
+% Volume, pages and year of Border91, DDT17, GK18, MV06, RC98 and Yao17 were checked against the reference
+% lists of KSTZ22, JPW26 and LLW26 (not against the publishers' pages).
+\begin{thebibliography}{99}
+
+\bibitem{bench} EconCS benchmark, \emph{Revenue optimal DSIC auction} (problem definition
+contributed by Y.~Jiang, D.~Parkes and T.~Wang),
+\url{https://github.com/aieconcs/econcs-bench}, file
+\texttt{revenue-optimal-dsic-auction/PROBLEM.md}, version of 25 November 2026.
+
+\bibitem{Border91} K.~C.~Border, Implementation of reduced form auctions: a geometric approach,
+\emph{Econometrica} 59 (1991), 1175--1187.
+
+\bibitem{DDT17} C.~Daskalakis, A.~Deckelbaum and C.~Tzamos, Strong duality for a multiple-good
+monopolist, \emph{Econometrica} 85 (2017), 735--767.
+
+\bibitem{Fang26} J.~Fang, An explicit mechanism and primal--dual revenue certificates for a
+two-bidder, two-item auction, research preprint with code and certificates,
+\url{https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates}, release v1.0.0
+(5 October 2026), commit \texttt{fb8a122}.
+
+\bibitem{GK18} Y.~Giannakopoulos and E.~Koutsoupias, Duality and optimality of auctions for
+uniform distributions, \emph{SIAM Journal on Computing} 47 (2018), 121--165; arXiv:1404.2329.
+
+\bibitem{JPW26} Y.~Jiang, D.~C.~Parkes and T.~Wang, Duality for optimal multi-item, multi-bidder
+auction design: revenue certificates through deep learning, arXiv:2606.10112 (June 2026).
+
+\bibitem{KSTZ22} A.~V.~Kolesnikov, F.~Sandomirskiy, A.~Tsyvinski and A.~P.~Zimin, Beckmann's
+approach to multi-item multi-bidder auctions, arXiv:2203.06837v2 (2022).
+
+\bibitem{LLW26} B.~Liu, Z.~Liu and Z.~Wang, Optimal multi-item auctions with i.i.d.\ values,
+arXiv:2610.11051 (2026).
+
+\bibitem{MV06} A.~M.~Manelli and D.~R.~Vincent, Bundling as an optimal selling mechanism for a
+multiple-good monopolist, \emph{Journal of Economic Theory} 127 (2006), 1--35.
+
+\bibitem{RC98} J.-C.~Rochet and P.~Chon\'e, Ironing, sweeping, and multidimensional screening,
+\emph{Econometrica} 66 (1998), 783--826.
+
+\bibitem{TW17} P.~Tang and Z.~Wang, Optimal auctions for negatively correlated items,
+arXiv:1603.00562 (2016).
+
+\bibitem{GemNet} T.~Wang, Y.~Jiang and D.~C.~Parkes, GemNet: menu-based, strategy-proof
+multi-bidder auctions through deep learning, arXiv:2406.07428 (2024).
+
+\bibitem{Yao17} A.~C.-C.~Yao, Dominant-strategy versus Bayesian multi-item auctions: maximum
+revenue determination and comparison, \emph{Proc.\ ACM EC 2017}, 3--20; arXiv:1607.03685 (the
+arXiv version has the title ``On solutions for the maximum revenue multi-item auction under
+dominant-strategy and Bayesian implementations'').
+
+\bibitem{Zuo17} S.~Zuo, Generalizing virtual values to multidimensional auctions: a
+non-Myersonian approach, arXiv:1711.10922 (2017).
+
+\end{thebibliography}
+
+\end{document}

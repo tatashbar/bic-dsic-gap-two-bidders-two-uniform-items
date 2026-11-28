@@ -1,0 +1,7 @@
+hypotheses checked exactly: div G = 0; G.n = 0 on the four edges; psi antisymmetric; G2 = G1 o swap; total degree of G1: 7
+charts built: Bernstein shapes [(9, 6, 9, 6), (9, 6, 9, 7), (9, 7, 9, 6), (9, 7, 9, 7)] [132s]
+initial bound 1.070417
+splits 20000: boxes 20004, certified upper bound 0.884667295, below 0.890560: True [387s]
+splits 40000: boxes 40004, certified upper bound 0.884529358, below 0.890560: True [640s]
+splits 60000: boxes 60004, certified upper bound 0.884476379, below 0.890560: True [913s]
+FINAL certified upper bound for the dominant-strategy optimum: 0.884476379093 (exact rational in stream_bound.json)

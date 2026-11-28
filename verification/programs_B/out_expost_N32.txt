@@ -1,0 +1,7 @@
+item 1: 189 classes, 17955 pair nodes; max flow == total demand: True; re-check of the recovered rule: 0 <= a <= 1 True, a(c,c') + a(c',c) <= 1 True, interim probabilities equal to q exactly True; probability the item is sold 0.856344
+item 2: 189 classes, 17955 pair nodes; max flow == total demand: True; re-check of the recovered rule: 0 <= a <= 1 True, a(c,c') + a(c',c) <= 1 True, interim probabilities equal to q exactly True; probability the item is sold 0.856344
+ex-post rule written to expost_rule.json
+
+real	0m53.232s
+user	0m0.061s
+sys	0m0.170s

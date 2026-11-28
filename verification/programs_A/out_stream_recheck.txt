@@ -1,0 +1,7 @@
+Part 1, exact: div G = 0; G.n = 0 on the four sides; psi antisymmetric; G2 = G1 o swap  [4s]
+chart (0, 0): degrees (8, 5, 8, 5), contribution <= 0.148980152 | bisections 15000, undecided boxes left 13677 [189s]
+chart (0, 1): degrees (8, 5, 8, 6), contribution <= 0.119727813 | bisections 15000, undecided boxes left 13255 [241s]
+chart (1, 0): degrees (8, 6, 8, 5), contribution <= 0.119727813 | bisections 15000, undecided boxes left 13255 [203s]
+chart (1, 1): degrees (8, 6, 8, 6), contribution <= 0.053800244 | bisections 15000, undecided boxes left 13454 [232s]
+Part 2: I <= 0.442236021, hence OPT_DSIC <= 2 I <= 0.884472053   (floating point with upward padding; 15000 bisections per chart)
+  for comparison: the exact-arithmetic program gives 0.885669895 with 3,000 boxes and 0.884476379 with 60,004 boxes; the smallest Bayesian lower bound is 0.890560178

@@ -1,0 +1,7 @@
+U1 (a <= 0 on the left side, >= 1 on the right side): True
+U2 (divergence <= 3 on all 1024 cells): True; largest value of divergence - 3: -3.197e-06; smallest: -4.500
+U3 (phi convex, phi(0) = 0, first slope >= 0): True ; phi(1) = 0.275890
+bound of Theorem U: 0.894537329966  (exact rational, denominator 3276800000000)
+cells where the exact integral exceeds the trapezoid value (must be 0): 0
+bound with the exact integral: 0.894300413358
+ALL CONDITIONS HOLD: True ; bound < 0.894537331: True ; lower certificate 0.892190 below it: True

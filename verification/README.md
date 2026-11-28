@@ -1,0 +1,74 @@
+# Verification package
+
+For "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version v1.
+
+## Layout and authorship
+
+- `programs_A/` : the certificates, the programs that found them and their verifiers.
+- `programs_B/` : a second set of programs, written independently of the first (no code shared; only the data format of the certificates was taken over), which re-verifies every certificate, constructs the explicit allocation rules and evaluates the dominant-strategy bound; with their saved outputs. In both sets, comment lines and default path strings that referred to internal working files were edited so that the package runs from a fresh unzip; the code is otherwise unchanged.
+- `programs_B/fang_stream_manifest.json` : data by Jiarui Fang (see NOTICE.md); unmodified.
+
+## Software
+
+- Python 3.11.0
+- numpy 2.4.2
+- scipy 1.17.1
+- sympy 1.14.0
+
+The verifiers of Theorems 3.2 and 4.1 use only the Python standard library. `stream_check.py` uses the standard library. `stream_recheck.py` needs NumPy and SymPy. The programs that produced the certificates (not needed for verification) need NumPy and SciPy.
+
+All commands are run from the folder `verification/` (the folder containing this file). Times are those of one complete run of all commands on an ordinary desktop under load.
+
+## Theorem 3.2: Bayesian lower bounds
+
+    python programs_A/verify_lower.py programs_A/cert_lower_N16.json
+    python programs_A/verify_lower.py programs_A/cert_lower_N32_s9992.json
+    python programs_A/verify_lower.py programs_A/cert_lower_PL24b_s.json
+
+Expected: a line starting `VERIFIED:` with revenue 0.8905601785840204, 0.892190753703993 and 0.8925062283008579 respectively. Time: about 20 seconds, 2 minutes and 1.5 minutes.
+
+Second verifier (recomputes the cells itself and writes them to the file named last):
+
+    python programs_B/verify_cert.py programs_A/cert_lower_N16.json programs_B/cells_N16.json
+    python programs_B/verify_cert.py programs_A/cert_lower_N32_s9992.json programs_B/cells_N32.json
+    python programs_B/verify_cert.py programs_A/cert_lower_PL24b_s.json programs_B/cells_PL24b.json
+
+Expected: lines M1 to M5 all reporting `True` / `OK`, and the same revenues. Time: under a minute, about 12 minutes and about 8 minutes. Saved outputs: `programs_B/out_verify*.txt`.
+
+Explicit ex-post allocation rules (Lemma 3.1), by exact integer maximum flow, re-checked from scratch:
+
+    python programs_B/exact_expost.py programs_A/cert_lower_N16.json programs_B/cells_N16.json programs_B/expost_rule.json
+    python programs_B/exact_expost.py programs_A/cert_lower_N32_s9992.json programs_B/cells_N32.json programs_B/expost_rule_N32.json
+    python programs_B/exact_expost.py programs_A/cert_lower_PL24b_s.json programs_B/cells_PL24b.json programs_B/expost_rule_PL24b.json
+
+Expected: for each item a statement that the rule exists and passes the re-check. Time: seconds for the first menu, one to two minutes for the others. Saved outputs: `programs_B/out_expost*.txt`.
+
+## Theorem 4.1: Bayesian upper bound 0.894537330
+
+    python programs_A/verify_upper.py programs_A/cert_upper_N32.json
+    python programs_B/verify_upper_own.py programs_A/cert_upper_N32.json
+
+Expected: `VERIFIED: N = 32, K = 32; upper bound = 0.8945373299661254`, and `ALL CONDITIONS HOLD: True`. Time: seconds.
+
+## Theorem 5.1 and the bound 0.884476380 for dominant-strategy auctions
+
+Run from inside `programs_B/` (the program reads `fang_stream_manifest.json` from the current folder and writes `stream_bound.json` there):
+
+    cd programs_B
+    python stream_check.py cert 60000
+    cd ..
+
+Expected last line: `FINAL certified upper bound for the dominant-strategy optimum: 0.884476379093`. Exact integer arithmetic with upward rounding. Time: 30 to 40 minutes. With `cert 3000` it gives 0.885669895 in about three minutes, which already suffices for the separation.
+
+Separate re-evaluation by a second, separately written program (exact check of the hypotheses of Theorem 5.1 with SymPy first; then Bernstein enclosures in floating point with upward padding, exact integration on the boxes where the maximum is decided):
+
+    python programs_A/stream_recheck.py 15000
+
+Expected: last line but one: 'Part 2: I <= 0.442236021, hence OPT_DSIC <= 2 I <= 0.884472053'. Time: about 10 minutes. Saved output: `programs_A/out_stream_recheck.txt`.
+
+## Other programs (not needed to verify the theorems)
+
+- `programs_A/certify_lower.py`, `make_upper_cert.py`, `bic_dual_lp.py`, `menu_from_lp.py`, `primal_pl_lp.py`: produced the certificates (floating-point linear programmes, then rounding to rationals and exact certification).
+- `programs_A/repro_levels.py`: the table of Section 7 of the paper (floating point; several minutes).
+- `programs_A/bic_lp_discrete.py`: exact Bayesian optimum on small value grids, a test of the method (`python programs_A/bic_lp_discrete.py upper 2` gives 1.59375 = 51/32, against the dominant-strategy optimum 25/16: Yao's two-point gap).
+- `programs_B/flow_check.py`, `bic_lp_small.py`: additional sanity checks of the second set.

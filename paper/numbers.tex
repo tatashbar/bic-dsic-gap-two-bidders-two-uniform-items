@@ -1,0 +1,37 @@
+% Numbers of the paper, in one place. Every number is a truncation (lower bounds) or an upward rounding
+% (upper bounds) of an exact rational stored in a certificate file of verify/.
+% Change a number here only together with its certificate.
+
+% Bayesian lower bounds (exact rationals in the certificate files)
+\newcommand{\Lmenu}{0.890560178}            % cert_lower_N16.json : 167-piece menu, explicit ex-post rule
+\newcommand{\LmenuLong}{0.890560178584020343406716757819\ldots}
+\newcommand{\Lfine}{0.892190753}            % cert_lower_N32_s9992.json : 625-piece menu
+\newcommand{\LfineLong}{0.892190753703993043166664489137\ldots}
+
+\newcommand{\Lbest}{0.892506228}            % cert_lower_PL24b_s.json : 538-piece menu (direct primal construction)
+\newcommand{\LbestLong}{0.892506228300857865917254637724\ldots}
+\newcommand{\GapJpwBest}{0.000606}          % \Lbest - 0.8919
+\newcommand{\GapJpwRound}{0.000556}         % \Lbest - 0.89195 (largest value that rounds to 0.8919)
+\newcommand{\GapOwnBest}{0.008029}          % \Lbest - \Ustream
+
+% Bayesian upper bound (exact rational, denominator 3276800000000)
+\newcommand{\Ubic}{0.894537330}             % cert_upper_N32.json
+
+% Dominant-strategy upper bounds
+\newcommand{\Ustream}{0.884476380}          % stream_bound.json (60,004 boxes), rounded up
+\newcommand{\UstreamCoarse}{0.885669895}    % stream_bound_3000.json (3,000 boxes)
+\newcommand{\Ufang}{0.882351585488796576205586892264}   % Fang's preprint, upper end of its enclosure
+\newcommand{\Ujpw}{0.8919}                  % Jiang, Parkes, Wang, Table 2, as printed
+
+% Gaps (lower estimates)
+\newcommand{\GapOwn}{0.006083}              % \Lmenu - \Ustream
+\newcommand{\GapOwnFine}{0.007714}          % \Lfine - \Ustream
+\newcommand{\GapFang}{0.008208}             % \Lmenu - \Ufang
+\newcommand{\GapFangFine}{0.009839}         % \Lfine - \Ufang
+\newcommand{\GapJpw}{0.000290}              % \Lfine - \Ujpw (on the printed number)
+
+% Reference values
+\newcommand{\Rsep}{5/6}
+\newcommand{\Rkstz}{0.880833}
+\newcommand{\Rfive}{0.8805}                 % five-level restriction, our programme (floating point)
+\newcommand{\Urecheck}{0.884473}            % stream_recheck.py 15000 (floating point, padded): 0.884472053, rounded up
