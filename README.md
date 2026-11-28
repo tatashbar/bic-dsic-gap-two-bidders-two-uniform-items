@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version 1.0, November 2026. Preliminary draft; not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24637319 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24637320 .
+
 ## Contents
 
 | Path | Content |
