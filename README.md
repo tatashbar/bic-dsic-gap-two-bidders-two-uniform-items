@@ -1,8 +1,17 @@
 # Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap
 
-Tohid Atashbar. Version 1.0, November 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.1, November 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24637319 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24637320 .
+
+## Changes since version 1.0
+
+No theorem, bound, certificate or proof has changed. Version 1.1 corrects two passages of the text, following remarks by Jiarui Fang.
+
+1. Section 3. Version 1.0 said that the least slack in the supply condition (1) on [0, 1) was 1.986e-4, 6.2e-6 and 5.9e-6 for the three menus. That was wrong as stated: above the largest allocation probability of a menu the slack is (1 - t)^2 / 2, which tends to zero as t tends to 1. The three numbers are the minimum of the slack up to the largest allocation probability (equivalently, the least slack of Border's inequality over the upper level sets), and the paper now says so. The slack is nonnegative for every t in [0, 1], as before.
+2. Section 5. The account of J. Fang's own bounds is corrected and completed: 0.885758303 is the archived bound of his version 3 for the witness used here; his version 4.6.2 evaluates the same witness more sharply (0.884368577300, below our 0.884476380); a changed construction gives 0.882923053259 and his final bound is 0.882351585489. These four numbers are as reported by him and were not verified here.
+3. An acknowledgement and a list of changes are added to the paper.
+4. Verification package: the label of one output line of `programs_B/verify_cert.py` (and of its saved outputs) is corrected in the same sense as item 1, and `programs_A/slack_profile.py` is added, which prints the slack profile of a menu.
 
 ## Contents
 
@@ -31,7 +40,7 @@ The exact revenue-optimal dominant-strategy auction for this test case remains a
 |---|---|
 | Bayesian lower bounds 0.890560178, 0.892190753, 0.892506228 | Certified by exact rational arithmetic and re-verified by an independently written program. The allocation rule is built and re-checked exactly for all three menus. |
 | Bayesian upper bound 0.894537330 | Certified by exact rational arithmetic and re-verified by an independently written program; the proof is in the paper. |
-| Dominant-strategy upper bound 0.884476380 | The duality inequality is proved in the paper (it is due to J. Fang). The dual witness, 32 rational coefficients, is data from J. Fang's public repository. Its hypotheses are checked exactly; the integral is bounded in exact integer arithmetic with upward rounding. A second, independently written program re-evaluates it in floating point with upward padding and gives 0.884472053. |
+| Dominant-strategy upper bound 0.884476380 | The duality inequality is proved in the paper (it is due to J. Fang). The dual witness, 32 rational coefficients, is data from J. Fang's public repository. Its hypotheses are checked exactly; the integral is bounded in exact integer arithmetic with upward rounding. A second, independently written program re-evaluates it in floating point with upward padding and gives 0.884472053. J. Fang's own evaluation of the same witness is sharper (0.884368577300, as reported in his repository; not verified here). |
 | Conversion to ex-post participation | Proved in the paper (two lines). |
 | Explanation of the published value 0.8808 | A floating-point reproduction; that the published run used five levels is an inference, not stated in that paper. |
 | Comparison with the published bound 0.8919 of Jiang, Parkes and Wang | Our lower bound exceeds 0.89195, the largest number that rounds to the printed value, by 0.000556. Their bound is published; it was not recomputed or verified here. |
@@ -53,12 +62,16 @@ Checks made: every certificate was re-verified by an independently written progr
 
 This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
+## Acknowledgement
+
+The author thanks Jiarui Fang for reading version 1.0 and for the two corrections listed above.
+
 ## Licence
 
 The paper, the certificates and the other data and text are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The programs in `verification/` are licensed under the MIT License. See `LICENSE`.
 
 ## How to cite
 
-T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.0, 2026.
+T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.1, 2026. https://doi.org/10.5281/zenodo.24637319
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.

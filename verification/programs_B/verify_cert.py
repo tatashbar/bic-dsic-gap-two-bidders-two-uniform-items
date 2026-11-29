@@ -132,7 +132,7 @@ for item in (0, 1):
     print("M4 item %d: %d distinct values of q; interim probability of winning, mean %.6f (must be <= 1/2);"
           % (item + 1, nv, float(mean)))
     print("      set form: least slack %.6e at level q >= %s (measure %.6f): %s" % (float(ws[0]), ws[1], float(ws[2]), "OK" if ws[0] >= 0 else "VIOLATED"))
-    print("      threshold form on [0,1): least gap %.6e at t = %.6f: %s" % (float(wt[0]), float(wt[1]), "OK" if wt[0] >= 0 else "VIOLATED"))
+    print("      threshold form, t in [0, max q_i]: least gap %.6e at t = %.6f: %s" % (float(wt[0]), float(wt[1]), "OK" if wt[0] >= 0 else "VIOLATED"))
 
 # M5
 rev = 2 * sum(ar * c for ar, (a, b, c) in zip(areas, P))

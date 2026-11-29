@@ -6,9 +6,9 @@ M3 cell vertices below the envelope: 0 ; cells whose centre has another maximise
    interim utility at the corner (0,0): 0 (u is nondecreasing, so u >= 0 everywhere)
 M4 item 1: 66 distinct values of q; interim probability of winning, mean 0.428119 (must be <= 1/2);
       set form: least slack 1.986360e-04 at level q >= 58683/100000 (measure 0.426200): OK
-      threshold form on [0,1): least gap 1.986360e-04 at t = 0.573800: OK
+      threshold form, t in [0, max q_i]: least gap 1.986360e-04 at t = 0.573800: OK
 M4 item 2: 66 distinct values of q; interim probability of winning, mean 0.428119 (must be <= 1/2);
       set form: least slack 1.986360e-04 at level q >= 58683/100000 (measure 0.426200): OK
-      threshold form on [0,1): least gap 1.986360e-04 at t = 0.573800: OK
+      threshold form, t in [0, max q_i]: least gap 1.986360e-04 at t = 0.573800: OK
 M5 revenue = 0.890560178584 ; equal to the file's rational: True
    revenue - 0.890560 > 0: True ; revenue - 0.882351585 = 0.008209 ; revenue - 0.8919 = -0.001340

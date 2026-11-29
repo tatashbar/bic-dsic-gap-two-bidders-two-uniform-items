@@ -1,0 +1,45 @@
+== cert_lower_N16.json
+item 1: largest allocation probability qmax = 31/32 = 0.968750
+   minimum of the slack over [0, qmax]: 1.986360e-04 at t = 0.573800
+   least slack of the set form over upper level sets: 1.986360e-04 at q >= 58683/100000 (measure 0.426200); equal: True
+   slack at t = qmax: 4.882812e-04 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True
+item 2: largest allocation probability qmax = 31/32 = 0.968750
+   minimum of the slack over [0, qmax]: 1.986360e-04 at t = 0.573800
+   least slack of the set form over upper level sets: 1.986360e-04 at q >= 58683/100000 (measure 0.426200); equal: True
+   slack at t = qmax: 4.882812e-04 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True
+== cert_lower_N32_s9992.json
+item 1: largest allocation probability qmax = 78687/80000 = 0.983587
+   minimum of the slack over [0, qmax]: 6.206794e-06 at t = 0.967558
+   least slack of the set form over upper level sets: 6.206794e-06 at q >= 78687/80000 (measure 0.032442); equal: True
+   slack at t = qmax: 1.346851e-04 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True
+item 2: largest allocation probability qmax = 78687/80000 = 0.983587
+   minimum of the slack over [0, qmax]: 6.206794e-06 at t = 0.967558
+   least slack of the set form over upper level sets: 6.206794e-06 at q >= 78687/80000 (measure 0.032442); equal: True
+   slack at t = qmax: 1.346851e-04 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True
+== cert_lower_PL24b_s.json
+item 1: largest allocation probability qmax = 989530521/1000000000 = 0.989531
+   minimum of the slack over [0, qmax]: 5.892897e-06 at t = 0.964410
+   least slack of the set form over upper level sets: 5.892897e-06 at q >= 619969/640000 (measure 0.035590); equal: True
+   slack at t = qmax: 5.480500e-05 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True
+item 2: largest allocation probability qmax = 989530521/1000000000 = 0.989531
+   minimum of the slack over [0, qmax]: 5.892897e-06 at t = 0.964410
+   least slack of the set form over upper level sets: 5.892897e-06 at q >= 619969/640000 (measure 0.035590); equal: True
+   slack at t = qmax: 5.480500e-05 = (1 - qmax)^2 / 2: True
+   slack at t = 999/1000: 5.000e-07 = (1 - t)^2 / 2: True
+   slack at t = 9999/10000: 5.000e-09 = (1 - t)^2 / 2: True
+   minimum over [qmax, 1]: 0 at t = 1; minimum over [0, 1]: 0 at t = 1; slack >= 0 for every t: True

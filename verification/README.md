@@ -1,11 +1,11 @@
 # Verification package
 
-For "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version v1.
+For "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version v1.1.
 
 ## Layout and authorship
 
 - `programs_A/` : the certificates, the programs that found them and their verifiers.
-- `programs_B/` : a second set of programs, written independently of the first (no code shared; only the data format of the certificates was taken over), which re-verifies every certificate, constructs the explicit allocation rules and evaluates the dominant-strategy bound; with their saved outputs. In both sets, comment lines and default path strings that referred to internal working files were edited so that the package runs from a fresh unzip; the code is otherwise unchanged.
+- `programs_B/` : a second set of programs, written independently of the first (no code shared; only the data format of the certificates was taken over), which re-verifies every certificate, constructs the explicit allocation rules and evaluates the dominant-strategy bound; with their saved outputs. In both sets, comment lines and default path strings that referred to internal working files were edited so that the package runs from a fresh unzip; the code is otherwise unchanged. In version 1.1 the label of one output line of `programs_B/verify_cert.py` was corrected, in the program and in its three saved outputs, from "threshold form on [0,1)" to "threshold form, t in [0, max q_i]" (see below); the numbers it prints are unchanged.
 - `programs_B/fang_stream_manifest.json` : data by Jiarui Fang (see NOTICE.md); unmodified.
 
 ## Software
@@ -34,6 +34,14 @@ Second verifier (recomputes the cells itself and writes them to the file named l
     python programs_B/verify_cert.py programs_A/cert_lower_PL24b_s.json programs_B/cells_PL24b.json
 
 Expected: lines M1 to M5 all reporting `True` / `OK`, and the same revenues. Time: under a minute, about 12 minutes and about 8 minutes. Saved outputs: `programs_B/out_verify*.txt`.
+
+The slack of the supply condition (1) as a function of t (the numbers quoted at the end of Section 3 of the paper):
+
+    python programs_A/slack_profile.py programs_A/cert_lower_N16.json
+    python programs_A/slack_profile.py programs_A/cert_lower_N32_s9992.json
+    python programs_A/slack_profile.py programs_A/cert_lower_PL24b_s.json
+
+Expected, for each item: the largest allocation probability qmax (31/32, 78687/80000 and 989530521/1000000000); the minimum of the slack over [0, qmax] (1.986360e-04, 6.206794e-06 and 5.892897e-06), equal to the least slack of the set form over the upper level sets; the slack (1 - t)^2 / 2 above qmax, for example 5.000e-07 at t = 999/1000; minimum 0 over [0, 1], attained at t = 1; and `slack >= 0 for every t: True`. Time: seconds. Saved output: `programs_A/out_slack_profile.txt`. The line "threshold form, t in [0, max q_i]: least gap" of the second verifier prints the same minimum; it is not the infimum over [0, 1), which is zero.
 
 Explicit ex-post allocation rules (Lemma 3.1), by exact integer maximum flow, re-checked from scratch:
 

@@ -29,7 +29,7 @@ for two bidders and two uniform items: a certified gap}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v1, 28 November 2026}
+\date{Version v1.1, 29 November 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap}}
 
@@ -260,9 +260,15 @@ affine, so this holds on the cell), and that the areas sum to $1$. Two distinct 
 on a line, so the listed cells are the true ones up to measure zero. The supply condition is
 tested for \emph{every} $t$: between consecutive values of $q_i$ the difference of the two sides
 of \eqref{eq:thr} is a convex quadratic, minimised exactly. No numerical integration and no
-floating-point number enters; floating point was used only to propose the menus. The least slack in \eqref{eq:thr} on $[0,1)$ is
-$1.986\times10^{-4}$ for the first menu, $6.2\times10^{-6}$ for the second and
-$5.9\times10^{-6}$ for the third.
+floating-point number enters; floating point was used only to propose the menus. The slack in
+\eqref{eq:thr} (right side minus left side) is nonnegative for every $t\in[0,1]$. Its infimum on
+$[0,1)$ is zero: for $t$ above the largest allocation probability $\bar q$ of a menu the left
+side vanishes and the slack is $(1-t)^2/2$. On $[0,\bar q]$ its minimum is $1.986\times10^{-4}$
+for the first menu ($\bar q=31/32$, attained at $t=0.5738$), $6.2\times10^{-6}$ for the second
+($\bar q=0.98359$, at $t=0.9676$) and $5.9\times10^{-6}$ for the third ($\bar q=0.98953$, at
+$t=0.9644$); the same three numbers are the least slack of the inequality of
+Lemma~\ref{lem:reduced}(b) over the upper level sets $A=\{q_i\ge v\}$ (program
+\texttt{slack\_profile.py}).
 
 \section{The upper bound for the Bayesian problem}\label{sec:upper}
 
@@ -381,9 +387,19 @@ written separately as a check, also uses Bernstein coefficients but works in flo
 with upward padding: where the coefficients decide which of the three terms is the maximum on a
 box it integrates that polynomial exactly (the integral is the volume times the mean of the
 coefficients), elsewhere it uses the same bound and bisects the boxes with the largest slack. With
-$15{,}000$ bisections per chart it gives $\OD\le\Urecheck$. Fang's own figure for
-this layer is $0.885758$; his preprint goes on to a stronger bound by further arguments that we
-did not verify.
+$15{,}000$ bisections per chart it gives $\OD\le\Urecheck$.
+
+\paragraph{Fang's own figures.} The following numbers are those reported in \cite{Fang26}, at
+the commit cited there; they are upper bounds, quoted rounded upward as he rounds them, and none
+of them was verified by us. The first three are in the table of the report of his version 4.6.2,
+file \path{certificate/coordinated_primal_dual/source/V4_6_2_upper/REPORT.md}; the last is in
+the report of his version~5 and in the main \texttt{README}. The archived bound of his
+version~3 for this witness is $0.885758303$. A sharper integration of the same witness, in his
+version 4.6.2, gives $0.884368577300$. This is below our $\Ustream$: his evaluation of the witness is sharper than
+ours, and Theorem~\ref{thm:sep} rests on $\Ustream$ only because that is the evaluation we
+computed and checked ourselves. He then changes the construction (conditional screening bounds
+and four nonlocal incentive-compatibility cycles), which gives $0.882923053259$, and further
+arguments in his version~5 give his final bound $0.882351585489$.
 
 \section{The separation}\label{sec:sep}
 
@@ -520,6 +536,20 @@ by an independently written program, and the proofs were checked step by step in
 AI-assisted readings; these checks relied on the same AI system and may therefore share blind
 spots. The author is responsible for the content and for any errors. The results have not yet
 been peer reviewed.
+
+\paragraph{Acknowledgement.} The author thanks Jiarui Fang for reading version 1.0 and for two
+corrections, on the slack of the supply condition (Section~\ref{sec:lower}) and on the history
+of the bounds in his repository (Section~\ref{sec:stream}).
+
+\paragraph{Changes since version 1.0 (28 November 2026).} (i) Section~\ref{sec:lower}: version
+1.0 said that the least slack in \eqref{eq:thr} on $[0,1)$ was $1.986\times10^{-4}$,
+$6.2\times10^{-6}$ and $5.9\times10^{-6}$ for the three menus. That was wrong as stated: the
+slack tends to zero as $t\to1$. The three numbers are its minimum up to the largest allocation
+probability, and the sentence now says so. (ii) Section~\ref{sec:stream}: the account of Fang's
+own bounds is corrected and completed; in particular his evaluation of the witness that we use
+is sharper than ours. (iii) The acknowledgement is new. (iv) Verification package: one output
+label of \texttt{verify\_cert.py} is corrected in the same sense as (i), and the program
+\texttt{slack\_profile.py} is added. No theorem, bound, certificate or proof has changed.
 
 % Volume, pages and year of Border91, DDT17, GK18, MV06, RC98 and Yao17 were checked against the reference
 % lists of KSTZ22, JPW26 and LLW26 (not against the publishers' pages).
