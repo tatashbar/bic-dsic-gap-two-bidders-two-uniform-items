@@ -1,10 +1,12 @@
 # Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap
 
-Tohid Atashbar. Version 1.1, November 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.2, November 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24637319 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24639754 . Version 1.0: https://doi.org/10.5281/zenodo.24637320 .
 
 ## Changes since version 1.0
+
+Version 1.2 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
 No theorem, bound, certificate or proof has changed. Version 1.1 corrects two passages of the text, following remarks by Jiarui Fang.
 
@@ -17,7 +19,7 @@ No theorem, bound, certificate or proof has changed. Version 1.1 corrects two pa
 
 | Path | Content |
 |---|---|
-| `paper/auction2_paper.pdf` | The paper (10 pages). |
+| `paper/auction2_paper.pdf` | The paper (11 pages). |
 | `paper/auction2_paper.tex`, `paper/numbers.tex` | LaTeX source; every number of the paper is in `numbers.tex`. Build with `pdflatex auction2_paper.tex`, run twice (with MiKTeX add `--disable-installer`). |
 | `verification/` | Certificates, verifiers, the programs that found the certificates, saved outputs, and a README with one command per theorem. |
 | `LICENSE` | Licences: CC BY 4.0 for the paper and data, MIT for code. |
@@ -60,7 +62,7 @@ Checks made: every certificate was re-verified by an independently written progr
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 ## Acknowledgement
 
@@ -72,6 +74,6 @@ The paper, the certificates and the other data and text are licensed under Creat
 
 ## How to cite
 
-T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.1, 2026. https://doi.org/10.5281/zenodo.24637319
+T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.2, 2026. https://doi.org/10.5281/zenodo.24637319
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.
