@@ -1,10 +1,12 @@
 # Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap
 
-Tohid Atashbar. Version 1.2, November 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.3, November 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24637319 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.24671955 . Version 1.1: https://doi.org/10.5281/zenodo.24639754 . Version 1.0: https://doi.org/10.5281/zenodo.24637320 .
 
 ## Changes since version 1.0
+
+Version 1.3 (30 November 2026) changes only the paragraph on related work and the acknowledgements: the paragraph now states Yao's explicit result for the uniform distribution on two intervals, where it said "for large a", and cites Cai, Devanur and Weinberg (SIAM Journal on Computing 50, 2021), whose result bounds the size of any gap between Bayesian and dominant-strategy revenue from above; the acknowledgements have one more sentence. No theorem, bound, certificate, proof or program has changed.
 
 Version 1.2 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
@@ -74,6 +76,6 @@ The paper, the certificates and the other data and text are licensed under Creat
 
 ## How to cite
 
-T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.2, 2026. https://doi.org/10.5281/zenodo.24637319
+T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.3, 2026. https://doi.org/10.5281/zenodo.24637319
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.

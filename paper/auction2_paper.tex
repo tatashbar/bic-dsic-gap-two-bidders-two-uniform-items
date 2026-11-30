@@ -29,7 +29,7 @@ for two bidders and two uniform items: a certified gap}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v1.2, 30 November 2026}
+\date{Version v1.3, 30 November 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap}}
 
@@ -111,14 +111,23 @@ rounded down (Section~\ref{sec:sep}).
 
 \paragraph{Related work.} Yao \cite{Yao17} computed both optima exactly for two items and i.i.d.\
 values on two points and showed that they coincide exactly when selling separately is optimal;
-the gap is $2\%$ for values $\{1,2\}$ with equal probabilities, and the same gap holds for the
-uniform distribution on $[a,a+1]\cup[2a,2a+1]$ for large $a$. Zuo \cite{Zuo17} gives, for finite
+the gap is $2\%$ for values $\{1,2\}$ with equal probabilities. For two bidders and values
+uniform on $[a,a+1]\cup[2a,2a+1]$ he shows (Corollary~3 in the numbering of the arXiv version)
+that for $a\ge6$ the dominant-strategy optimum lies in $[25a/8,\,25a/8+5/4)$ and the Bayesian
+optimum in $[51a/16,\,51a/16+3/2)$, and that the Bayesian optimum is strictly larger for every
+$a\ge20$; the relative gap tends to $2\%$ as $a\to\infty$. Zuo \cite{Zuo17} gives, for finite
 supports, a necessary and sufficient condition for the two optima to coincide, and for i.i.d.\
 values and at least three bidders shows that this happens only when selling separately is
 optimal. Tang and Wang \cite{TW17} separate the two notions for items that are negatively
 correlated within a bidder. Liu, Liu and Wang \cite{LLW26} solve the dominant-strategy problem for
 i.i.d.\ two-point values with any numbers of bidders and items. None of these covers values
-uniform on $[0,1]$. Kolesnikov, Sandomirskiy, Tsyvinski and Zimin \cite{KSTZ22} study exactly our
+uniform on $[0,1]$. In the other direction, Cai, Devanur and Weinberg \cite{CDW21} bound the
+size of any such gap from above: for additive bidders whose values are independent across
+bidders and items, the optimal Bayesian revenue is at most six times the revenue of selling the
+items separately plus twice that of the best VCG auction with per-bidder entry fees (Theorem~37
+of the journal version), hence at most eight times the better of these two dominant-strategy
+auctions. That is a bound on the ratio of the two optima for general distributions; it is not a
+separation and does not concern the uniform benchmark in particular. Kolesnikov, Sandomirskiy, Tsyvinski and Zimin \cite{KSTZ22} study exactly our
 Bayesian problem: they prove a strong duality theorem and the reduction to a single-bidder
 problem with a majorisation constraint that we use, and report a numerical value; Section
 \ref{sec:kstz} reconciles that value with ours. For one bidder the optimum is due to Manelli and
@@ -538,6 +547,12 @@ been peer reviewed.
 \paragraph{Acknowledgement.} The author thanks Jiarui Fang for reading version 1.0 and for two
 corrections, on the slack of the supply condition (Section~\ref{sec:lower}) and on the history
 of the bounds in his repository (Section~\ref{sec:stream}).
+The author also thanks D.~C.~Parkes, T.~Wang and Y.~Jiang for pointing to Yao's explicit result for the two-interval family and to the work of Cai, Devanur and Weinberg; they have not checked the results of this note.
+
+\paragraph{Changes in version 1.3 (30 November 2026).} The paragraph on related work now states
+Yao's explicit result for the uniform distribution on two intervals, where it said ``for large
+$a$'', and cites Cai, Devanur and Weinberg \cite{CDW21}; the acknowledgement has one more
+sentence. No theorem, bound, certificate, proof or program has changed.
 
 \paragraph{Change in version 1.2 (30 November 2026).} Only the wording of the paragraph
 ``How this work was carried out'' has changed.
@@ -563,6 +578,10 @@ contributed by Y.~Jiang, D.~Parkes and T.~Wang),
 
 \bibitem{Border91} K.~C.~Border, Implementation of reduced form auctions: a geometric approach,
 \emph{Econometrica} 59 (1991), 1175--1187.
+
+\bibitem{CDW21} Y.~Cai, N.~R.~Devanur and S.~M.~Weinberg, A duality-based unified approach to
+Bayesian mechanism design, \emph{SIAM Journal on Computing} 50 (2021), no.~3,
+STOC16-160--STOC16-200 (published online 2019), doi:10.1137/16M1100113; arXiv:1812.01577.
 
 \bibitem{DDT17} C.~Daskalakis, A.~Deckelbaum and C.~Tzamos, Strong duality for a multiple-good
 monopolist, \emph{Econometrica} 85 (2017), 735--767.
