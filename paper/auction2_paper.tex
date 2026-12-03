@@ -29,7 +29,7 @@ for two bidders and two uniform items: a certified gap}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v1.3, 30 November 2026}
+\date{Version v1.4, 2 December 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap}}
 
@@ -52,7 +52,13 @@ with exact cell areas, an explicit ex-post allocation rule obtained by an exact 
 revenue-preserving passage from interim to ex-post participation, and a duality inequality
 stated on the continuum for the upper bound. Strict gaps between the two notions were known for
 finitely supported distributions (Yao; Zuo) and for one family that is uniform on two separated
-intervals (Yao), but not for values uniform on an interval. As a by-product we reconcile a
+intervals (Yao). For the present instance the strict gap was certified earlier, with a proof
+checked in Lean, in a public repository of J.~Butler (files of 26 November 2026), which we
+learned of after version~1.0 of this note and whose files we have not verified. Our certificate of
+the gap was obtained independently of it; on the Bayesian side the two constructions are of the
+same kind. What this note adds is the upper bound in
+(i), which that repository does not have, hence a bracket for $\OB$, and a higher certified lower
+bound. As a by-product we reconcile a
 published numerical value of the Bayesian benchmark, $\Rkstz$, with ours: it agrees, to the
 printed precision, with the value of a five-level restriction of the supply constraint in our
 programme; that the published computation used five levels is our inference. The results have
@@ -69,7 +75,8 @@ auctions it is an explicit open problem \cite{GK18,JPW26,bench}; the best publis
 strategy-proof mechanism with revenue about $0.876$ (\cite{GemNet}, as reported in
 \cite{JPW26}) and the upper bound $\Ujpw$ of Jiang, Parkes and Wang \cite{JPW26}; a preprint of
 Fang \cite{Fang26} claims an explicit mechanism with revenue $0.876514$ and an upper bound
-$0.882352$.
+$0.882352$, and a public repository of Butler \cite{Butler26} states the upper bound
+$0.8817556131$ (see below).
 
 We do not improve these bounds. We determine, to within $0.0021$, what a seller can earn when
 truthful bidding is only required to be a Bayes--Nash equilibrium, and show that this is strictly
@@ -109,6 +116,28 @@ be at least $0.010154$; and against the published bound $\Ujpw$ of \cite{JPW26},
 not recompute, our best auction is ahead by $\GapJpwRound$ even if the printed value has been
 rounded down (Section~\ref{sec:sep}).
 
+\paragraph{Earlier certification of the separation.} After version~1.0 of this note
+(28 November 2026) we learned, on 2 December 2026, of the public repository of J.~Butler
+\cite{Butler26}, whose files were committed on 26 November 2026. For the same instance, and with
+the same participation condition on both sides (ex post, with nonnegative payments), it states the
+strict separation $\OB>\OD$ with a proof checked in Lean~4: an explicit Bayesian auction with
+revenue $62105/69984\approx0.887417$, and $\OD\le 2324277/2621440\approx0.886641$, a margin of
+about $7.76\times10^{-4}$. It also states, with exact rational certificates checked by a Python
+program, $\OB\ge 0.8911490551$ and $\OD\le 0.8817556131$. The strict separation for this instance
+was therefore certified there first. We read the statements and the description of that
+repository (commit \texttt{5472caf}) but have not verified its files. Relative to it, this note
+adds: the certified upper bound $\OB\le\Ubic$, which that repository does not have, and hence
+the bracket of Theorem~\ref{thm:bracket}; a higher certified lower bound ($\Lbest$ against
+$0.8911490551$); and a certificate of the separation obtained independently. On the Bayesian
+side the two constructions are of the same kind: a finite menu with exact cell areas, an explicit
+ex-post allocation rule, and payments proportional to the value of the items received, as in
+Proposition~\ref{prop:E}; neither uses Border's theorem. They differ in the allocation rule (an
+exact maximum flow here, a priority-tier rule there). On the dominant-strategy side the dual
+witnesses differ (Fang's polynomial witness here, a Raviart--Thomas finite-element flux
+constructed there). Its upper bound on $\OD$ is lower than the one used here, and the margin
+between its two exact-rational bounds, $0.0093934420$ as stated there, is larger than our
+$\GapOwnBest$.
+
 \paragraph{Related work.} Yao \cite{Yao17} computed both optima exactly for two items and i.i.d.\
 values on two points and showed that they coincide exactly when selling separately is optimal;
 the gap is $2\%$ for values $\{1,2\}$ with equal probabilities. For two bidders and values
@@ -121,7 +150,8 @@ values and at least three bidders shows that this happens only when selling sepa
 optimal. Tang and Wang \cite{TW17} separate the two notions for items that are negatively
 correlated within a bidder. Liu, Liu and Wang \cite{LLW26} solve the dominant-strategy problem for
 i.i.d.\ two-point values with any numbers of bidders and items. None of these covers values
-uniform on $[0,1]$. In the other direction, Cai, Devanur and Weinberg \cite{CDW21} bound the
+uniform on $[0,1]$; for that case the strict separation was certified earlier by Butler
+\cite{Butler26}, as described above. In the other direction, Cai, Devanur and Weinberg \cite{CDW21} bound the
 size of any such gap from above: for additive bidders whose values are independent across
 bidders and items, the optimal Bayesian revenue is at most six times the revenue of selling the
 items separately plus twice that of the best VCG auction with per-bidder entry fees (Theorem~37
@@ -510,7 +540,8 @@ program in floating point with upward padding ($\Urecheck$).
 \item Proposition~\ref{prop:E}: proved above.
 \item The explanation of the value $\Rkstz$: a floating-point reproduction and an inference.
 \item External, not verified by us: the bound $0.882352$ of \cite{Fang26} (an unreviewed preprint
-with a public certificate) and the bound $\Ujpw$ of \cite{JPW26}.
+with a public certificate), the bound $\Ujpw$ of \cite{JPW26}, and the statements of
+\cite{Butler26} quoted in the introduction.
 \end{itemize}
 
 \paragraph{Not established.}
@@ -525,6 +556,9 @@ witness, evaluated by us, or the published number of \cite{JPW26}, not verified 
 padding, without directed rounding; only the first ($\Ustream$) is exact.
 \item Review: the proofs and programs have been checked by independent AI-assisted readings and
 independently written programs only; the results have not yet been peer reviewed.
+\item Priority for the separation: the strict separation for this instance was certified
+earlier in \cite{Butler26}; the search for version~1.0 did not find that repository, which we
+found on 2 December 2026.
 \item Novelty beyond a bounded literature search. Searched: \cite{Yao17}, \cite{Zuo17},
 \cite{TW17}, \cite{LLW26}, \cite{JPW26}, \cite{Fang26}, \cite{KSTZ22}, arXiv listings, and code
 search on GitHub. Not searched: the works citing \cite{Yao17}, \cite{Zuo17} and \cite{KSTZ22}
@@ -548,6 +582,13 @@ been peer reviewed.
 corrections, on the slack of the supply condition (Section~\ref{sec:lower}) and on the history
 of the bounds in his repository (Section~\ref{sec:stream}).
 The author also thanks D.~C.~Parkes, T.~Wang and Y.~Jiang for pointing to Yao's explicit result for the two-interval family and to the work of Cai, Devanur and Weinberg; they have not checked the results of this note.
+
+\paragraph{Changes in version 1.4 (2 December 2026).} The note now cites the public repository
+of J.~Butler \cite{Butler26}, which certified the strict separation for this instance before
+version~1.0 of this note, and states what this note adds to it: in the abstract, in a new
+paragraph of the introduction (``Earlier certification of the separation''), in the paragraph on
+related work and in the lists of external statements and of what is not established; a
+bibliography entry is added. No theorem, bound, certificate, proof or program has changed.
 
 \paragraph{Changes in version 1.3 (30 November 2026).} The paragraph on related work now states
 Yao's explicit result for the uniform distribution on two intervals, where it said ``for large
@@ -578,6 +619,12 @@ contributed by Y.~Jiang, D.~Parkes and T.~Wang),
 
 \bibitem{Border91} K.~C.~Border, Implementation of reduced form auctions: a geometric approach,
 \emph{Econometrica} 59 (1991), 1175--1187.
+
+\bibitem{Butler26} J.~Butler, Continuous multi-item auction BIC--DSIC separation, dual revenue
+certificates, and an exact optimal $2\times2$ unit-demand DSIC auction, public repository with
+Lean~4 proofs and exact certificates,
+\url{https://github.com/joe-butler-23/auction-bic-dsic-certificates}, version 5.0.0
+(26 November 2026), commit \texttt{5472caf}; read on 2 December 2026, files not verified by us.
 
 \bibitem{CDW21} Y.~Cai, N.~R.~Devanur and S.~M.~Weinberg, A duality-based unified approach to
 Bayesian mechanism design, \emph{SIAM Journal on Computing} 50 (2021), no.~3,
