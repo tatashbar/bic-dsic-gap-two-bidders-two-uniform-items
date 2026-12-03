@@ -1,5 +1,5 @@
 % Numbers of the paper, in one place. Every number is a truncation (lower bounds) or an upward rounding
-% (upper bounds) of an exact rational stored in a certificate file of verify/.
+% (upper bounds) of an exact rational stored in a certificate file of verification/.
 % Change a number here only together with its certificate.
 
 % Bayesian lower bounds (exact rationals in the certificate files)
@@ -7,15 +7,24 @@
 \newcommand{\LmenuLong}{0.890560178584020343406716757819\ldots}
 \newcommand{\Lfine}{0.892190753}            % cert_lower_N32_s9992.json : 625-piece menu
 \newcommand{\LfineLong}{0.892190753703993043166664489137\ldots}
+\newcommand{\Lpl}{0.892506228}              % cert_lower_PL24b_s.json : 538-piece menu (direct primal construction); called \Lbest in v1.4
+\newcommand{\LplLong}{0.892506228300857865917254637724\ldots}
+\newcommand{\GapOwnPl}{0.008029}            % \Lpl - \Ustream (called \GapOwnBest in v1.4)
 
-\newcommand{\Lbest}{0.892506228}            % cert_lower_PL24b_s.json : 538-piece menu (direct primal construction)
-\newcommand{\LbestLong}{0.892506228300857865917254637724\ldots}
-\newcommand{\GapJpwBest}{0.000606}          % \Lbest - 0.8919
-\newcommand{\GapJpwRound}{0.000556}         % \Lbest - 0.89195 (largest value that rounds to 0.8919)
-\newcommand{\GapOwnBest}{0.008029}          % \Lbest - \Ustream
+% New in v1.5: 1119-piece menu (triangulation induced by a lower convex envelope)
+\newcommand{\Lbest}{0.893600608274}         % cert_lower_env32.json : exact revenue 0.89360060827462585..., rounded DOWN
+\newcommand{\LbestLong}{0.893600608274625856134591325400\ldots}
+\newcommand{\GapJpwBest}{0.001700}          % \Lbest - 0.8919, truncated (not used in the text)
+\newcommand{\GapJpwRound}{0.001650}         % \Lbest - 0.89195 (largest value that rounds to 0.8919), truncated
+\newcommand{\GapOwnBest}{0.009124}          % \Lbest - \Ustream, truncated
+\newcommand{\GapFangBest}{0.011248}         % \Lbest - 0.882352 (Fang's headline bound, rounded up), truncated
 
-% Bayesian upper bound (exact rational, denominator 3276800000000)
-\newcommand{\Ubic}{0.894537330}             % cert_upper_N32.json
+% Bayesian upper bounds
+\newcommand{\UbicRT}{0.894537330}           % cert_upper_N32.json (Theorem 4.1; exact rational, denominator 3276800000000); called \Ubic in v1.4
+\newcommand{\Ubic}{0.893926593180}          % cert_upper_rt1_N64.json (Theorem 4.2), rounded UP
+\newcommand{\UbicExact}{140602495705489729/157286400000000000}   % exact value of the bound of cert_upper_rt1_N64.json
+\newcommand{\UbicLong}{0.893926593179637457529703776041\ldots}
+\newcommand{\Width}{0.00033}                % \Ubic - \Lbest = 0.000325984905..., rounded up
 
 % Dominant-strategy upper bounds
 \newcommand{\Ustream}{0.884476380}          % stream_bound.json (60,004 boxes), rounded up

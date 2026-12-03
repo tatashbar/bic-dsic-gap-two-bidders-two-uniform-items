@@ -1,0 +1,6 @@
+continuity of the normal component across interior lines: True
+boundary conditions c1 <= 0 at x1 = 0 and c1 >= 1 at x1 = 1: True
+divergence <= 3 at all cell corners: True ; largest divergence - 3 = -9.984e-08
+phi convex, nondecreasing, phi(0) = 0: True
+CHECKED: upper bound = 0.893926593180
+exact: 140602495705489729/157286400000000000

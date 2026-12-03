@@ -1,0 +1,2 @@
+VERIFIED (order-1 field): N = 64, K = 128; upper bound = 0.893926593180; largest divergence = 3 - 9.984e-08
+exact bound: 140602495705489729/157286400000000000

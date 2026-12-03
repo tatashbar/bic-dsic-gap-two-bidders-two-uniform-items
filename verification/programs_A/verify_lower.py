@@ -14,6 +14,7 @@
 #      part of one level; the right-hand side is concave in a and the left-hand side linear on such a
 #      partial level, so the level-set prefixes suffice.)
 #  V5. revenue = 2 * sum of area * price is recomputed and compared with the stated value.
+import sys as _s; _s.set_int_max_str_digits(0)
 import sys, json
 from fractions import Fraction as Fr
 

@@ -1,0 +1,13 @@
+  it 1 rows 280704 value 0.892174662 violated 9333 time 620s
+  it 2 rows 324601 value 0.893368741 violated 5026 time 1436s
+  it 3 rows 348760 value 0.893843986 violated 4883 time 2277s
+  it 4 rows 358556 value 0.893921116 violated 511 time 3172s
+  it 5 rows 359346 value 0.893926545 violated 36 time 4085s
+  it 6 rows 359455 value 0.893926573 violated 28 time 5106s
+  it 7 rows 359542 value 0.893926580 violated 20 time 5994s
+  it 8 rows 359612 value 0.893926583 violated 14 time 6946s
+  it 9 rows 359650 value 0.893926584 violated 26 time 7889s
+  it 10 rows 359707 value 0.893926585 violated 11 time 8869s
+  it 11 rows 359737 value 0.893926585 violated 8 time 9855s
+  value flat (change 2.1e-15); stopping with max violation 1.42e-05
+written cert_upper_rt1_N64.json LP value 0.8939265852437386

@@ -29,7 +29,8 @@ for two bidders and two uniform items: a certified gap}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v1.4, 2 December 2026}
+% DATE LINE: set to the posting day before posting (also in "Changes in version 1.5" below).
+\date{Version v1.5, 3 December 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap}}
 
@@ -41,7 +42,10 @@ Two additive bidders compete for two items; the four values are independent and 
 $[0,1]$. This is the standard benchmark of multi-item auction design, and its revenue-optimal
 dominant-strategy auction is unknown. We study the same benchmark under Bayesian incentive
 compatibility and prove three things. (i) The optimal Bayesian revenue $\OB$ satisfies
-$\Lbest\le\OB\le\Ubic$. (ii) It strictly exceeds the optimal dominant-strategy revenue $\OD$:
+$\Lbest\le\OB\le\Ubic$, an interval of width less than $\Width$. The upper bound comes from a dual
+vector field that is quadratic in one coordinate on each cell of a grid (an order-one
+Raviart--Thomas field); the lower bound from a menu of $1119$ entries, found on a triangulation
+adapted to the solution of a linear programme. (ii) It strictly exceeds the optimal dominant-strategy revenue $\OD$:
 $\OB-\OD\ge\GapOwnBest$, with the same participation condition (ex post, for every realisation,
 with nonnegative payments) on both sides. The upper bound on $\OD$ used here, $\OD\le\Ustream$, is
 obtained from a dual witness published by J.~Fang, through a duality inequality that we re-prove
@@ -78,7 +82,7 @@ Fang \cite{Fang26} claims an explicit mechanism with revenue $0.876514$ and an u
 $0.882352$, and a public repository of Butler \cite{Butler26} states the upper bound
 $0.8817556131$ (see below).
 
-We do not improve these bounds. We determine, to within $0.0021$, what a seller can earn when
+We do not improve these bounds. We determine, to within $\Width$, what a seller can earn when
 truthful bidding is only required to be a Bayes--Nash equilibrium, and show that this is strictly
 more.
 
@@ -104,7 +108,7 @@ requirement.
 \end{theorem}
 
 Selling the items separately by two optimal single-item auctions earns $\Rsep$ under either
-requirement, so the Bayesian optimum is between $1.0710$ and $1.0735$ times that value.
+requirement, so the Bayesian optimum is between $1.0723$ and $1.0728$ times that value.
 
 \paragraph{What is used from others, and what is conditional.} The bound $\OD\le\Ustream$ rests on
 a polynomial dual witness (32 rational coefficients) taken from Fang's public repository
@@ -112,7 +116,7 @@ a polynomial dual witness (32 rational coefficients) taken from Fang's public re
 Section~\ref{sec:stream}; the integral is evaluated by our own programs. Nothing else of that
 preprint is used in Theorem~\ref{thm:sep}. Two further comparisons are stated separately because
 they rest on numbers we did not verify: with Fang's headline bound $\OD\le 0.882352$ the gap would
-be at least $0.010154$; and against the published bound $\Ujpw$ of \cite{JPW26}, which we did
+be at least $\GapFangBest$; and against the published bound $\Ujpw$ of \cite{JPW26}, which we did
 not recompute, our best auction is ahead by $\GapJpwRound$ even if the printed value has been
 rounded down (Section~\ref{sec:sep}).
 
@@ -275,11 +279,12 @@ There is a menu with $167$ pieces, rational entries with denominators dividing $
 \textup{(2)} for each item numbers $\alpha$ as in Lemma~\ref{lem:flow} exist and are given
 explicitly; \textup{(3)} its revenue $2\sum_k|R_k|\,\pi^k$ equals a rational number
 $\LmenuLong$. Consequently $\OB\ge\Lmenu$. The same holds for a menu with $625$ pieces and
-revenue $\LfineLong$, and for a menu with $538$ pieces and revenue $\LbestLong$; hence
-$\OB\ge\Lbest$.
+revenue $\LfineLong$, for a menu with $538$ pieces and revenue $\LplLong$, and for a menu with
+$1119$ pieces, rational entries with denominators dividing $10^9$, and revenue $\LbestLong$;
+hence $\OB\ge\Lbest$.
 \end{theorem}
 \begin{proof}
-The three menus, their cells and the numbers $\alpha$ are in the files listed in
+The four menus, their cells and the numbers $\alpha$ are in the files listed in
 Section~\ref{sec:verify}. For each menu, (1)--(3), Lemma~\ref{lem:flow} and
 Proposition~\ref{prop:E} give an auction feasible for (B) with the stated revenue.
 \end{proof}
@@ -291,6 +296,27 @@ rounded to rationals and, where the supply test failed by rounding, scaled down 
 the allocation rules are explicit, Border's theorem is not used; the supply condition
 \eqref{eq:thr}, which the certificates also verify for every $t$, is the reason such rules
 exist.
+
+\paragraph{The fourth menu (new in version 1.5).} On a fixed triangulation, requiring the
+piecewise-linear utility to be convex means one inequality across every interior edge. In floating
+point these inequalities, rather than convexity itself, cost between $8.0\times10^{-4}$ and $8.6\times10^{-4}$ of revenue
+on the uniform grids we tried: without them the optimum is higher, and the lower convex envelope of
+the (non-convex) solution is almost a feasible menu. The fourth menu was found accordingly, in
+three steps. First, revenue was maximised over piecewise-linear utilities on a uniform
+$32\times32$ grid, each square cut along a diagonal, with the supply condition \eqref{eq:thr}
+imposed at the thresholds $t=k/128$ but without the convexity inequalities. Second, the lower
+convex envelope of the nodal values of that solution was computed; its faces define a new
+triangulation of $X$ ($643$ nodes, $1202$ triangles), adapted to the solution. Third, revenue was
+maximised over convex piecewise-linear utilities on that triangulation, with the supply condition
+at the same thresholds and all allocation probabilities at most $0.99$ (a menu entry with
+$q_i=1$ on a cell of positive area would violate \eqref{eq:thr} for $t$ close to $1$). The
+resulting menu has one entry per triangle; it was rounded to rationals with denominator $10^9$,
+and entries that coincide after rounding were merged, which leaves $1119$ entries, the null entry
+among them; no scaling was needed. Unlike the first three menus, it is not symmetric in the two items. Nothing
+requires that: the feasibility constraint of the model is one inequality per item, values are
+additive, so the two items can be allocated by separate rules, and the explicit rule of
+Lemma~\ref{lem:flow} is constructed and checked for each item separately ($377$ and $391$ value
+classes). How the menu was found needs no checking; only the certificate is used.
 
 \paragraph{How the certificate is checked.} The cells are obtained by exact half-plane clipping.
 A separate verifier does not recompute them: it checks that each listed cell is a convex polygon
@@ -307,7 +333,17 @@ for the first menu ($\bar q=31/32$, attained at $t=0.5738$), $6.2\times10^{-6}$ 
 ($\bar q=0.98359$, at $t=0.9676$) and $5.9\times10^{-6}$ for the third ($\bar q=0.98953$, at
 $t=0.9644$); the same three numbers are the least slack of the inequality of
 Lemma~\ref{lem:reduced}(b) over the upper level sets $A=\{q_i\ge v\}$ (program
-\texttt{slack\_profile.py}).
+\texttt{slack\_profile.py}). For the fourth menu $\bar q=99/100$ for both items, and the minimum
+on $[0,\bar q]$ is $1.537\times10^{-7}$ for item~1 (at $t=0.4258$) and $8.828\times10^{-7}$ for
+item~2 (at $t=0.5195$), again equal to the least slack over the upper level sets (program
+\texttt{verify\_cert.py}).
+
+For the fourth menu the cells were computed by clipping each cell only against a list of
+candidate neighbours found in floating point. This is safe: clipping against fewer half-planes
+gives a polygon that contains the true cell, the true cells cover $X$ without overlap, and the
+computed areas sum to exactly $1$, so each computed cell equals the true one up to measure zero.
+The verifier described above and the second verifier, which recomputes every cell against all
+pieces, check the result independently.
 
 \section{The upper bound for the Bayesian problem}\label{sec:upper}
 
@@ -369,12 +405,105 @@ number.
 
 The theorem is stated on the continuum: no passage from a grid of types to the continuum is
 involved. Convexity of $u$ is not used. With $N=K=32$ and rational data with denominator
-$10^{10}$ the bound evaluates to an exact rational below $\Ubic$; this proves the upper bound in
-Theorem~\ref{thm:bracket}. The data were found by solving, in floating point, the linear programme
-that minimises the bound subject to (U1)--(U3), and then rounding and repairing; the verifier
-only checks (U1)--(U3) and evaluates the formula. As tests of the method, the same programme with
-the supply terms removed reproduces the one-bidder optimum $(12+2\sqrt2)/27$ of \cite{MV06}, and
-its one-item version reproduces Myerson's $5/12$.
+$10^{10}$ the bound evaluates to an exact rational below $\UbicRT$; this was the upper bound of
+Theorem~\ref{thm:bracket} up to version~1.4. The data were found by solving, in floating point,
+the linear programme that minimises the bound subject to (U1)--(U3), and then rounding and
+repairing; the verifier only checks (U1)--(U3) and evaluates the formula. As tests of the method,
+the same programme with the supply terms removed reproduces the one-bidder optimum
+$(12+2\sqrt2)/27$ of \cite{MV06}, and its one-item version reproduces Myerson's $5/12$.
+
+\paragraph{A field of order one (new in version 1.5).} The field of Theorem~\ref{thm:U} is linear
+in $x_1$ and constant in $x_2$ on each cell. Letting it be quadratic in $x_1$ and linear in $x_2$
+gives a sharper bound at the same grid size. On the cell
+$Q_{ij}=[ih,(i+1)h]\times[jh,(j+1)h]$ write $t=(x_1-ih)/h$ and $s=(x_2-jh)/h$, and use the
+Bernstein polynomials $B^2_0(t)=(1-t)^2$, $B^2_1(t)=2t(1-t)$, $B^2_2(t)=t^2$ and $B^1_0(s)=1-s$,
+$B^1_1(s)=s$.
+
+\begin{theorem}\label{thm:U1}
+Let $N,K\ge1$, $h=1/N$, and let $b_{ij}(\alpha,\beta)$ $(0\le i,j<N,\ \alpha\in\{0,1,2\},\
+\beta\in\{0,1\})$ and $f_0,\dots,f_K$ be real numbers such that
+\begin{enumerate}
+\item[\textup{(R0)}] $b_{i-1,j}(2,\beta)=b_{ij}(0,\beta)$ for $1\le i<N$ and all $j,\beta$;
+\item[\textup{(R1)}] $b_{0j}(0,\beta)\le0$ and $b_{N-1,j}(2,\beta)\ge1$ for all $j,\beta$;
+\item[\textup{(R2)}] $d_{ij}(\alpha,\beta)+d_{ji}(\beta,\alpha)\le3$ for all $i,j$ and
+$\alpha,\beta\in\{0,1\}$, where $d_{ij}(\alpha,\beta)=2N\bigl(b_{ij}(\alpha+1,\beta)-b_{ij}(\alpha,\beta)\bigr)$;
+\item[\textup{(U3)}] $f_0=0$, $f_1\ge0$ and $f_{k+1}-2f_k+f_{k-1}\ge0$ for $0<k<K$.
+\end{enumerate}
+Put $z(\gamma)=\max_{0\le k\le K}(\gamma\,k/K-f_k)$. Then every symmetric auction that is Bayesian
+incentive compatible and interim individually rational has revenue at most
+\[
+4\Bigl[\frac{1}{6N^2}\sum_{i,j=0}^{N-1}\ \sum_{\alpha=0}^{2}\sum_{\beta=0}^{1}z\bigl(b_{ij}(\alpha,\beta)\bigr)
++\frac1K\Bigl(\sum_{k=1}^{K-1}f_k+\tfrac12 f_K\Bigr)\Bigr].
+\]
+\end{theorem}
+The bound therefore holds for every auction feasible for (B): such an auction is Bayesian
+incentive compatible and interim individually rational, and averaging it with its mirror image
+keeps the revenue (Section~\ref{sec:model}).
+
+\begin{proof}
+On $Q_{ij}$ let $c_1(x)=\sum_{\alpha,\beta}b_{ij}(\alpha,\beta)B^2_\alpha(t)B^1_\beta(s)$, and let
+$c_2(x_1,x_2)=c_1(x_2,x_1)$. Steps 1, 4, 5 and 7 are those of the proof of
+Theorem~\ref{thm:U}; Steps 2, 3 and 6 change as follows.
+
+\emph{Step 2.} On each cell $c$ is a polynomial, so integration by parts holds cell by cell for
+the Lipschitz function $u$. The interior boundary terms cancel because the normal component of $c$
+is continuous. On a vertical line $x_1=ih$ inside row $j$ the normal component is $c_1$; from the
+left cell it equals $\sum_\beta b_{i-1,j}(2,\beta)B^1_\beta(s)$, from the right cell
+$\sum_\beta b_{ij}(0,\beta)B^1_\beta(s)$, and these agree by (R0). On a horizontal line $x_2=jh$
+the normal component is $c_2(x_1,jh)=c_1(jh,x_1)$, the trace of $c_1$ on the vertical line
+$x_1=jh$, which is continuous by the same argument. The tangential components may jump. The
+identity of Step~2 of Theorem~\ref{thm:U} follows.
+
+\emph{Step 3.} On the side $x_1=0$, $c_1=\sum_\beta b_{0j}(0,\beta)B^1_\beta(s)$ is a convex
+combination of numbers $\le0$, so $c_1\le0$; likewise $c_1\ge1$ on $x_1=1$, and by symmetry
+$c_2\le0$ on $x_2=0$ and $c_2\ge1$ on $x_2=1$. On $Q_{ij}$, differentiating the Bernstein
+polynomial of degree~2,
+\[
+\partial_1c_1=N\sum_{\alpha,\beta\in\{0,1\}}2\bigl(b_{ij}(\alpha+1,\beta)-b_{ij}(\alpha,\beta)\bigr)
+B^1_\alpha(t)B^1_\beta(s).
+\]
+The value of $\partial_2c_2$ at $(x_1,x_2)$ is that of $\partial_1c_1$ at $(x_2,x_1)$, a point of
+the cell $Q_{ji}$ at which the roles of $t$ and $s$ are exchanged. Hence on $Q_{ij}$
+\[
+\mathrm{div}\,c=\sum_{\alpha,\beta\in\{0,1\}}\bigl[d_{ij}(\alpha,\beta)+d_{ji}(\beta,\alpha)\bigr]
+B^1_\alpha(t)B^1_\beta(s),
+\]
+a bilinear function whose coefficients are its values at the four corners. The weights are
+nonnegative and sum to one, so $\mathrm{div}\,c\le3$ by (R2). The rest of Step~3 is unchanged.
+
+\emph{Step 6.} On $Q_{ij}$, $c_1(x)$ is a convex combination of the six numbers
+$b_{ij}(\alpha,\beta)$ with weights $B^2_\alpha(t)B^1_\beta(s)$. Since $\varphi^*$ is convex,
+Jensen's inequality gives
+\[
+\varphi^*(c_1(x))\le\sum_{\alpha,\beta}B^2_\alpha(t)B^1_\beta(s)\,\varphi^*(b_{ij}(\alpha,\beta)).
+\]
+Integrating over the cell, with $\int_0^1B^2_\alpha=1/3$ and $\int_0^1B^1_\beta=1/2$, gives
+\[
+\int_{Q_{ij}}\varphi^*(c_1)\le\frac{h^2}{6}\sum_{\alpha,\beta}\varphi^*(b_{ij}(\alpha,\beta)),
+\]
+and $\varphi^*=z$ as in Step~6 of Theorem~\ref{thm:U}. The change of variables
+$(x_1,x_2)\mapsto(x_2,x_1)$ gives $\int_X\varphi^*(c_2)=\int_X\varphi^*(c_1)$.
+\end{proof}
+
+Theorem~\ref{thm:U} is the special case in which $c_1$ is linear in $x_1$ and constant in $x_2$
+on each cell; its Step~6 is then Jensen's inequality with weights $\frac12,\frac12$. As in
+Theorem~\ref{thm:U}, the supply condition enters only through \eqref{eq:thr}, for the
+piecewise-linear $\varphi$ of (U3).
+
+\paragraph{The certificate.} With $N=64$, $K=128$ and data that are integers divided by
+$D=10^{12}$, the bound of Theorem~\ref{thm:U1} evaluates exactly to
+\[
+\UbicExact=\UbicLong,
+\]
+which proves the upper bound $\OB\le\Ubic$ of Theorem~\ref{thm:bracket}. The coefficients are
+stored cell by cell, so (R0) is checked as a list of equalities rather than built into the format.
+The data were found by solving, in floating point, the linear programme that minimises the bound
+subject to (R0)--(U3), with the rows defining $z$ generated as they became active and with (R2)
+tightened to $\le3-10^{-7}$ so that rounding to rationals keeps (R2); the verifiers check (R2) as
+stated (the largest left side is $3-9.984\times10^{-8}$) and evaluate $z$ exactly, the first as
+the maximum over all $K+1$ nodes and the second by locating the maximising node from the slopes
+of $f$. The tightening therefore does not enter the bound; it only makes the computed value
+slightly worse.
 
 \section{An upper bound for the dominant-strategy problem}\label{sec:stream}
 
@@ -450,27 +579,29 @@ Lower bound for $\OB$ & Upper bound for $\OD$ & Difference $\ge$\\
 \midrule
 $\Lmenu$ (167 pieces) & $\Ustream$ (Thm.~\ref{thm:stream}, our evaluation) & $\GapOwn$\\
 $\Lfine$ (625 pieces) & $\Ustream$ & $\GapOwnFine$\\
-$\Lbest$ (538 pieces) & $\Ustream$ & $\GapOwnBest$\\
+$\Lpl$ (538 pieces) & $\Ustream$ & $\GapOwnPl$\\
+$\Lbest$ (1119 pieces) & $\Ustream$ & $\GapOwnBest$\\
 \midrule
 $\Lbest$ & $0.89195$ (bound $\Ujpw$ printed in \cite{JPW26}; see text) & $\GapJpwRound$\\
-$\Lbest$ & $0.882351585\ldots$ (claimed in \cite{Fang26}, unverified) & $0.010154$\\
+$\Lbest$ & $0.882351585\ldots$ (claimed in \cite{Fang26}, unverified) & $\GapFangBest$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The first three lines prove Theorem~\ref{thm:sep}. In each of them the lower bound is an exact
+The first four lines prove Theorem~\ref{thm:sep}. In each of them the lower bound is an exact
 rational, truncated, and the upper bound is an exact rational, rounded up. The participation
 requirement is the same on both sides by Proposition~\ref{prop:E}.
 
-The fourth line compares our best auction with the upper bound published in \cite{JPW26}. That
+The fifth line compares our best auction with the upper bound published in \cite{JPW26}. That
 bound is printed as $\Ujpw$; the largest number that rounds to this value is $0.89195$, and our
 lower bound exceeds it by $\GapJpwRound$. So the separation also follows from our lower bound
 and the published bound alone, without any object from \cite{Fang26}. The status of this line is
-different from that of the first three: the bound of \cite{JPW26} is published, but we did not
-recompute or verify it. The fifth line is conditional on an unreviewed preprint.
+different from that of the first four: the bound of \cite{JPW26} is published, but we did not
+recompute or verify it. The sixth line is conditional on an unreviewed preprint; its difference
+is computed against Fang's headline bound $0.882352$, rounded up.
 
 The upper bound $\Ubic$ for $\OB$ plays no role in the separation. It shows that the best
-auction of Section~\ref{sec:lower} is within $0.0021$ of the best Bayesian revenue.
+auction of Section~\ref{sec:lower} is within $\Width$ of the best Bayesian revenue.
 
 \section{Reconciliation with a published numerical value}\label{sec:kstz}
 
@@ -512,13 +643,15 @@ the certificates and one command per theorem (see its \texttt{README}). Its subf
 \begin{itemize}
 \item Theorem~\ref{thm:L}. Certificates (menu, cells, areas and revenue as exact rationals):\\
 \texttt{cert\_lower\_N16.json}, \texttt{cert\_lower\_N32\_s9992.json},
-\texttt{cert\_lower\_PL24b\_s.json}.\\
+\texttt{cert\_lower\_PL24b\_s.json}, and (new) \texttt{cert\_lower\_env32.json}.\\
 Verifier: \texttt{verify\_lower.py}.\\
 A second, independently written verifier: \texttt{verify\_cert.py}.\\
 Explicit allocation rules: \texttt{expost\_rule.json}, \texttt{expost\_rule\_N32.json},\\
-\texttt{expost\_rule\_PL24b.json}, built by \texttt{exact\_expost.py}.
+\texttt{expost\_rule\_PL24b.json}, \texttt{expost\_rule\_env32.json}, built by \texttt{exact\_expost.py}.
 \item Theorem~\ref{thm:U}. Certificate: \texttt{cert\_upper\_N32.json}.\\
 Verifier: \texttt{verify\_upper.py}. Second verifier: \texttt{verify\_upper\_own.py}.
+\item Theorem~\ref{thm:U1} (new). Certificate: \texttt{cert\_upper\_rt1\_N64.json}.\\
+Verifier: \texttt{verify\_rt1.py}. Second verifier: \texttt{verify\_rt1\_own.py}.
 \item Theorem~\ref{thm:stream} and the bound $\OD\le\Ustream$. Data from \cite{Fang26}:
 \texttt{fang\_stream\_manifest.json}.\\
 Evaluation: \texttt{stream\_check.py}, with result \texttt{stream\_bound.json}.\\
@@ -527,12 +660,23 @@ Separate re-evaluation: \texttt{stream\_recheck.py}.
 
 \paragraph{Status of each claim.}
 \begin{itemize}
-\item Lower bounds $\Lmenu$, $\Lfine$ and $\Lbest$: certified by exact rational arithmetic; each
-certificate verified by two programs written independently of each other; the explicit
-allocation rule built by exact maximum flow and re-checked exactly for all three menus, so that
-Theorem~\ref{thm:L} does not rely on Border's theorem.
-\item Upper bound $\Ubic$: certified by exact rational arithmetic and two independent verifiers;
-the proof of Theorem~\ref{thm:U} is given above.
+\item Lower bounds $\Lmenu$, $\Lfine$, $\Lpl$ and $\Lbest$: certified by exact rational
+arithmetic; each certificate verified by two programs written independently of each other; the
+explicit allocation rule built by exact maximum flow and re-checked exactly for all four menus,
+so that Theorem~\ref{thm:L} does not rely on Border's theorem.
+\item Upper bounds $\UbicRT$ (Theorem~\ref{thm:U}) and $\Ubic$ (Theorem~\ref{thm:U1}): certified
+by exact rational arithmetic and two independent verifiers each; the proofs are given above.
+\item The two bounds new in version 1.5, $\Lbest$ and $\Ubic$, and the proof of
+Theorem~\ref{thm:U1} were checked in a further independent AI-assisted reading, with two checkers
+written from the statements before our programs were read. One recomputes every cell of the
+fourth menu against all pieces, the areas, the revenue, the supply condition for every $t$ and
+the allocation rules; the other checks (R0)--(U3) and evaluates the bound of
+Theorem~\ref{thm:U1}, and also tests the divergence of the field at $20{,}000$ random rational
+points. Both reproduce the exact rationals of the certificates. Before publication that reading
+corrected one decimal (the lower bound had been rounded to nearest instead of down) and the
+wording of two sentences around the statement of Theorem~\ref{thm:U1}. It did not run our verifiers or the maximum-flow
+program (it checked the rule files they produced), did not re-verify the certificates of
+version~1.4, and did not examine how the certificates were found.
 \item Bound $\OD\le\Ustream$: the duality inequality is proved above; the hypotheses on the
 witness are checked exactly; the integral bound is computed in exact integer arithmetic with
 upward rounding by one program ($\Ustream$), and re-evaluated by a second, separately written
@@ -547,8 +691,13 @@ with a public certificate), the bound $\Ujpw$ of \cite{JPW26}, and the statement
 \paragraph{Not established.}
 \begin{itemize}
 \item The exact value of $\OB$, and the optimal Bayesian auction itself: the menus are numerical
-objects with $167$ to $625$ pieces, and no characterisation of the optimal mechanism is claimed
-or suggested.
+objects with $167$ to $1119$ pieces, and no characterisation of the optimal mechanism is claimed
+or suggested. In our floating-point computations both bounds approach each other only slowly as
+the grids are refined (roughly in proportion to $1/N$), so the bracket is not expected to narrow
+much further with these methods on ordinary hardware; no estimate of $\OB$ inside the bracket is
+claimed.
+\item A machine-checked proof: the proofs in this note are written out and were read, and the
+certificates are checked by exact-arithmetic programs; no proof assistant was used.
 \item The exact value of $\OD$, which remains the open problem.
 \item A separation in which every object is ours: the dominant-strategy side uses either Fang's
 witness, evaluated by us, or the published number of \cite{JPW26}, not verified by us.
@@ -582,6 +731,24 @@ been peer reviewed.
 corrections, on the slack of the supply condition (Section~\ref{sec:lower}) and on the history
 of the bounds in his repository (Section~\ref{sec:stream}).
 The author also thanks D.~C.~Parkes, T.~Wang and Y.~Jiang for pointing to Yao's explicit result for the two-interval family and to the work of Cai, Devanur and Weinberg; they have not checked the results of this note.
+
+\paragraph{Changes in version 1.5 (3 December 2026).} The bracket for $\OB$ is narrower: it
+was $[\Lpl,\,\UbicRT]$ and is now $[\Lbest,\,\Ubic]$, about six times narrower. New are
+Theorem~\ref{thm:U1} with its proof and certificate (Section~\ref{sec:upper}); a fourth menu in
+Theorem~\ref{thm:L}, with a description of how it was found and its least supply slack
+(Section~\ref{sec:lower}); the corresponding lines of the abstract, of
+Theorem~\ref{thm:bracket} and of the introduction (the width of the bracket, the ratio to
+$\Rsep$, and the two conditional comparisons, now $\GapFangBest$ and $\GapJpwRound$); the
+sentence after Theorem~\ref{thm:U}, which now says that its certificate gave the upper bound up
+to version~1.4; a line in the table of Section~\ref{sec:sep}, whose differences in the last two lines
+are recomputed from the new lower bound (Theorem~\ref{thm:sep} now states $\GapOwnBest$ instead
+of $\GapOwnPl$); new files in the verification package; and entries in the lists of
+Section~\ref{sec:verify}. The paragraph ``Earlier certification of the separation'' is unchanged;
+its numbers for this note now refer to the new bounds. Nothing of version~1.4 has been withdrawn:
+its theorems and certificates are unchanged. Four programs of the verification package
+(\texttt{verify\_lower.py}, \texttt{verify\_cert.py}, \texttt{exact\_expost.py} and
+\texttt{flow\_check.py}) gain one line that lifts Python's limit on the length of integer
+strings, which the new certificate needs; the line does not affect what they compute.
 
 \paragraph{Changes in version 1.4 (2 December 2026).} The note now cites the public repository
 of J.~Butler \cite{Butler26}, which certified the strict separation for this instance before

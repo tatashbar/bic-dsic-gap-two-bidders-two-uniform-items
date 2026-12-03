@@ -1,0 +1,2 @@
+  round 1 total area 1.0
+pieces 1119 with positive area 1119 | total area == 1: True | supply slack item 1: 0.000e+00, item 2: 0.000e+00 | revenue = 0.893600608 | CERTIFIED | 454s

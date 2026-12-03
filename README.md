@@ -1,10 +1,12 @@
 # Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap
 
-Tohid Atashbar. Version 1.4, December 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.5, December 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24637319 (all versions). Version 1.4: https://doi.org/10.5281/zenodo.24765351 . Version 1.3: https://doi.org/10.5281/zenodo.24693936 . Version 1.2: https://doi.org/10.5281/zenodo.24671955 . Version 1.1: https://doi.org/10.5281/zenodo.24639754 . Version 1.0: https://doi.org/10.5281/zenodo.24637320 .
 
 ## Changes since version 1.0
+
+Version 1.5 (3 December 2026) narrows the bracket for the Bayesian optimum from [0.892506228, 0.894537330] to [0.893600608274, 0.893926593180], about six times narrower. New in the paper: Theorem 4.2, an upper bound from a dual vector field that is quadratic in one coordinate on each grid cell (an order-one Raviart-Thomas field), with its proof and a certificate on a 64 x 64 grid; and a fourth menu in Theorem 3.2, with 1119 entries, found by solving a linear programme on a triangulation adapted to the solution (the triangulation induced by the lower convex envelope of a non-convex solution), with an explicit allocation rule built by exact maximum flow. The separation margin from our own objects rises from 0.008029 to 0.009124. The two new bounds and the proof of Theorem 4.2 were also checked in a further independent AI-assisted reading with two checkers of its own (see below). New files in `verification/` are listed in its README. Nothing of version 1.4 has been withdrawn: its theorems and certificates are unchanged. Four programs (`programs_A/verify_lower.py`, `programs_B/verify_cert.py`, `programs_B/exact_expost.py`, `programs_B/flow_check.py`) gain one line that lifts Python's limit on the length of integer strings, which the new certificate needs; the line does not affect what they compute.
 
 Version 1.4 (2 December 2026) cites the public repository of J. Butler, https://github.com/joe-butler-23/auction-bic-dsic-certificates (files of 26 November 2026, commit 5472caf), which certified the strict separation of Bayesian from dominant-strategy revenue for this instance earlier, with a proof checked in Lean (62105/69984 ≈ 0.887417 against 2324277/2621440 ≈ 0.886641), and which also states OPT_B >= 0.8911490551 and OPT_D <= 0.8817556131 with exact rational certificates. We learned of it on 2 December 2026, after version 1.0 of this note, and have not verified its files. The abstract, the introduction, the paragraph on related work and the lists of external statements and of what is not established now say so, and state what this note adds: the certified upper bound on the Bayesian optimum, which that repository does not have, hence the bracket; a higher certified lower bound (0.892506228 against 0.8911490551); and a certificate of the separation obtained independently (on the Bayesian side the two constructions are of the same kind: a finite menu, an explicit ex-post allocation rule and payments proportional to the value received; the allocation rules and the dominant-strategy witnesses differ). No theorem, bound, certificate, proof or program has changed.
 
@@ -23,7 +25,7 @@ No theorem, bound, certificate or proof has changed. Version 1.1 corrects two pa
 
 | Path | Content |
 |---|---|
-| `paper/auction2_paper.pdf` | The paper (12 pages). |
+| `paper/auction2_paper.pdf` | The paper (15 pages). |
 | `paper/auction2_paper.tex`, `paper/numbers.tex` | LaTeX source; every number of the paper is in `numbers.tex`. Build with `pdflatex auction2_paper.tex`, run twice (with MiKTeX add `--disable-installer`). |
 | `verification/` | Certificates, verifiers, the programs that found the certificates, saved outputs, and a README with one command per theorem. |
 | `LICENSE` | Licences: CC BY 4.0 for the paper and data, MIT for code. |
@@ -33,10 +35,10 @@ No theorem, bound, certificate or proof has changed. Version 1.1 corrects two pa
 
 The setting is the standard test case of multi-item auction design: two bidders, two items, each bidder's value for each item drawn independently and uniformly from [0, 1], and a bidder who gets both items values them at the sum. The seller may randomise and may keep items. Selling the two items separately by optimal single-item auctions earns 5/6.
 
-1. **The Bayesian benchmark.** If truthful bidding only has to be a Bayes–Nash equilibrium, the largest achievable expected revenue lies between 0.892506228 and 0.894537330.
-2. **A strict gap.** If truthful bidding has to be a dominant strategy, revenue cannot exceed 0.884476380. So Bayesian auctions earn at least 0.008029 more than dominant-strategy auctions in this test case. This separation was certified earlier, with a proof checked in Lean, in the public repository of J. Butler (26 November 2026); our certificate was obtained independently of it. Both sides use the same participation rule (no bidder ever loses from taking part, whatever happens, and bidders never receive money).
+1. **The Bayesian benchmark.** If truthful bidding only has to be a Bayes–Nash equilibrium, the largest achievable expected revenue lies between 0.893600608274 and 0.893926593180 (an interval of width less than 0.00033).
+2. **A strict gap.** If truthful bidding has to be a dominant strategy, revenue cannot exceed 0.884476380. So Bayesian auctions earn at least 0.009124 more than dominant-strategy auctions in this test case. This separation was certified earlier, with a proof checked in Lean, in the public repository of J. Butler (26 November 2026); our certificate was obtained independently of it. Both sides use the same participation rule (no bidder ever loses from taking part, whatever happens, and bidders never receive money).
 3. **A method.** Each bound is a certificate that a short program checks in exact rational arithmetic: a finite menu with exact cell areas, an explicit allocation rule found by an exact maximum-flow computation, a conversion to ex-post participation that keeps revenue unchanged, and a duality inequality stated on the continuum for the upper bound.
-4. **A reconciliation.** A published numerical value of the Bayesian benchmark (about 0.8808) agrees, to the printed precision, with the value our programme gives when winning probabilities are restricted to five levels; with all levels allowed the value is about 0.8937. That the published computation used five levels is our inference.
+4. **A reconciliation.** A published numerical value of the Bayesian benchmark (about 0.8808) agrees, to the printed precision, with the value our programme gives when winning probabilities are restricted to five levels; with all levels allowed the value lies in the bracket of statement 1. That the published computation used five levels is our inference.
 
 The exact revenue-optimal dominant-strategy auction for this test case remains an open problem; this work does not solve it.
 
@@ -44,12 +46,13 @@ The exact revenue-optimal dominant-strategy auction for this test case remains a
 
 | Claim | Status |
 |---|---|
-| Bayesian lower bounds 0.890560178, 0.892190753, 0.892506228 | Certified by exact rational arithmetic and re-verified by an independently written program. The allocation rule is built and re-checked exactly for all three menus. |
-| Bayesian upper bound 0.894537330 | Certified by exact rational arithmetic and re-verified by an independently written program; the proof is in the paper. |
+| Bayesian lower bounds 0.890560178, 0.892190753, 0.892506228, 0.893600608274 | Certified by exact rational arithmetic and re-verified by an independently written program. The allocation rule is built and re-checked exactly for all four menus. |
+| Bayesian upper bounds 0.894537330 (Theorem 4.1) and 0.893926593180 (Theorem 4.2) | Certified by exact rational arithmetic and re-verified by an independently written program; the proofs are in the paper. The exact value of the second bound is 140602495705489729/157286400000000000. |
+| Further reading of the version 1.5 results | The bounds 0.893600608274 and 0.893926593180 and the proof of Theorem 4.2 were checked in a further independent AI-assisted reading, with two checkers written from the statements before our programs were read; both reproduce the exact rationals. That reading did not run our verifiers or the maximum-flow program (it checked the rule files they produced), did not re-verify the certificates of version 1.4, and did not examine how the certificates were found. |
 | Dominant-strategy upper bound 0.884476380 | The duality inequality is proved in the paper (it is due to J. Fang). The dual witness, 32 rational coefficients, is data from J. Fang's public repository. Its hypotheses are checked exactly; the integral is bounded in exact integer arithmetic with upward rounding. A second, independently written program re-evaluates it in floating point with upward padding and gives 0.884472053. J. Fang's own evaluation of the same witness is sharper (0.884368577300, as reported in his repository; not verified here). |
 | Conversion to ex-post participation | Proved in the paper (two lines). |
 | Explanation of the published value 0.8808 | A floating-point reproduction; that the published run used five levels is an inference, not stated in that paper. |
-| Comparison with the published bound 0.8919 of Jiang, Parkes and Wang | Our lower bound exceeds 0.89195, the largest number that rounds to the printed value, by 0.000556. Their bound is published; it was not recomputed or verified here. |
+| Comparison with the published bound 0.8919 of Jiang, Parkes and Wang | Our lower bound exceeds 0.89195, the largest number that rounds to the printed value, by 0.001650. Their bound is published; it was not recomputed or verified here. |
 | Comparison with the bound 0.882352 claimed in J. Fang's preprint | Conditional on that preprint, which is not peer reviewed; not verified here. |
 | Statements of J. Butler's repository (separation in Lean; OPT_B >= 0.8911490551; OPT_D <= 0.8817556131) | Read on GitHub (commit 5472caf); not verified here. |
 
@@ -58,7 +61,8 @@ Checks made: every certificate was re-verified by an independently written progr
 ## What is not established
 
 - Priority for the separation: it was certified earlier in J. Butler's public repository (26 November 2026), which the search for version 1.0 did not find; we found it on 2 December 2026.
-- The exact Bayesian optimum and the optimal Bayesian auction itself (the menus are numerical objects; no characterisation of the optimal mechanism is claimed), and the exact dominant-strategy optimum (the open problem).
+- The exact Bayesian optimum and the optimal Bayesian auction itself (the menus are numerical objects; no characterisation of the optimal mechanism is claimed; no estimate inside the bracket is claimed), and the exact dominant-strategy optimum (the open problem).
+- A machine-checked proof: the proofs are written out and were read, and the certificates are checked by exact-arithmetic programs; no proof assistant was used.
 - A separation in which every object is ours: the dominant-strategy side uses either J. Fang's witness (evaluated here) or the published number of Jiang, Parkes and Wang (not verified here).
 - Novelty beyond a bounded literature search. Searched: Yao (EC 2017), Zuo (arXiv 1711.10922), Tang and Wang (arXiv 1603.00562), Liu, Liu and Wang (arXiv 2610.11051), Jiang, Parkes and Wang (arXiv 2606.10112), J. Fang's repository, Kolesnikov, Sandomirskiy, Tsyvinski and Zimin (arXiv 2203.06837), arXiv listings since 2022, and code search on GitHub. Not searched: the works citing Yao, Zuo and Kolesnikov et al. one by one; Google Scholar; conference proceedings of 2018–2026 other than through arXiv listings.
 
@@ -80,6 +84,6 @@ The paper, the certificates and the other data and text are licensed under Creat
 
 ## How to cite
 
-T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.4, 2026. https://doi.org/10.5281/zenodo.24637319
+T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.5, 2026. https://doi.org/10.5281/zenodo.24637319
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.

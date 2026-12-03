@@ -16,6 +16,7 @@ Checks:
       and ALSO through the threshold form interval by interval (two different formulas)
   M5  revenue = 2 * sum_k area_k * p_k, compared with the file
 """
+import sys as _s; _s.set_int_max_str_digits(0)
 import json, sys
 from fractions import Fraction as Fr
 

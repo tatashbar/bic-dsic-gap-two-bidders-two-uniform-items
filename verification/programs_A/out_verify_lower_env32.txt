@@ -1,0 +1,1 @@
+VERIFIED: pieces 1119 cells with positive area 1119 | revenue = 0.8936006082746258 (exact rational with denominator of 10902 digits)

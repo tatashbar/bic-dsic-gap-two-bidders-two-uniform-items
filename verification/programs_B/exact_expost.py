@@ -13,6 +13,7 @@ If the flow saturates every sink arc, the rule a is recovered and RE-CHECKED fro
 The mechanism "item i goes to bidder 1 with probability a_i(class_i(x), class_i(y)), to bidder 2 with probability
 a_i(class_i(y), class_i(x))" is then ex-post feasible and has exactly the menu's interim allocation.
 """
+import sys as _s; _s.set_int_max_str_digits(0)
 import json, sys
 from fractions import Fraction as Fr
 from math import lcm

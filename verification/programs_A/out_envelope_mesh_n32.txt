@@ -1,0 +1,7 @@
+  it 1 window LP failed (The problem is infeasible. (HiGHS Status); widening all windows
+  it 2 value 0.893582225 aux 226542 tight 10 time 3468s
+  it 3 value 0.893598604 aux 21267 tight 8 time 3563s
+  it 4 value 0.893600287 aux 21281 tight 4 time 3661s
+  it 5 value 0.893600589 aux 21240 tight 3 time 3752s
+  it 6 value 0.893600608 aux 21222 tight 0 time 3847s
+envelope mesh of noconv_n32_K128_False.npz refine 0: nodes 643 triangles 1202 convex primal value 0.893600608 time 3847s

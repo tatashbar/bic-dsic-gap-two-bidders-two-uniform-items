@@ -13,6 +13,7 @@ to multiples of 1/(n^2 K), so saturation proves feasibility for the true, smalle
 The piecewise constant rule obtained is an ex-post feasible mechanism whose interim rule is the square-average of
 the menu's; this is a sanity check of existence, not a replacement for the theorem.
 """
+import sys as _s; _s.set_int_max_str_digits(0)
 import json, sys, time
 from fractions import Fraction as Fr
 import numpy as np

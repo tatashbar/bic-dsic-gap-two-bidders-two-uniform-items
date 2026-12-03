@@ -1,0 +1,2 @@
+uniform ad n 32 K 128 convex True value 0.892747685 time 365s
+uniform ad n 32 K 128 convex False value 0.893553441 time 1649s
