@@ -667,14 +667,13 @@ so that Theorem~\ref{thm:L} does not rely on Border's theorem.
 \item Upper bounds $\UbicRT$ (Theorem~\ref{thm:U}) and $\Ubic$ (Theorem~\ref{thm:U1}): certified
 by exact rational arithmetic and two independent verifiers each; the proofs are given above.
 \item The two bounds new in version 1.5, $\Lbest$ and $\Ubic$, and the proof of
-Theorem~\ref{thm:U1} were checked in a further independent AI-assisted reading, with two checkers
-written from the statements before our programs were read. One recomputes every cell of the
+Theorem~\ref{thm:U1} were checked once more, with AI assistance and with two further checking
+programs written from the statements alone. One recomputes every cell of the
 fourth menu against all pieces, the areas, the revenue, the supply condition for every $t$ and
 the allocation rules; the other checks (R0)--(U3) and evaluates the bound of
 Theorem~\ref{thm:U1}, and also tests the divergence of the field at $20{,}000$ random rational
-points. Both reproduce the exact rationals of the certificates. Before publication that reading
-corrected one decimal (the lower bound had been rounded to nearest instead of down) and the
-wording of two sentences around the statement of Theorem~\ref{thm:U1}. It did not run our verifiers or the maximum-flow
+points. Both reproduce the exact rationals of the certificates; these two programs are not in
+the verification package. This further check did not run our verifiers or the maximum-flow
 program (it checked the rule files they produced), did not re-verify the certificates of
 version~1.4, and did not examine how the certificates were found.
 \item Bound $\OD\le\Ustream$: the duality inequality is proved above; the hypotheses on the
@@ -696,34 +695,32 @@ or suggested. In our floating-point computations both bounds approach each other
 the grids are refined (roughly in proportion to $1/N$), so the bracket is not expected to narrow
 much further with these methods on ordinary hardware; no estimate of $\OB$ inside the bracket is
 claimed.
-\item A machine-checked proof: the proofs in this note are written out and were read, and the
+\item A machine-checked proof: the proofs in this note are written out, and the
 certificates are checked by exact-arithmetic programs; no proof assistant was used.
 \item The exact value of $\OD$, which remains the open problem.
 \item A separation in which every object is ours: the dominant-strategy side uses either Fang's
 witness, evaluated by us, or the published number of \cite{JPW26}, not verified by us.
 \item The second evaluation of the bound for $\OD$ ($\Urecheck$) is in floating point with
 padding, without directed rounding; only the first ($\Ustream$) is exact.
-\item Review: the proofs and programs have been checked by independent AI-assisted readings and
+\item Review: the proofs and programs have been checked with AI assistance and by
 independently written programs only; the results have not yet been peer reviewed.
 \item Priority for the separation: the strict separation for this instance was certified
-earlier in \cite{Butler26}; the search for version~1.0 did not find that repository, which we
-found on 2 December 2026.
-\item Novelty beyond a bounded literature search. Searched: \cite{Yao17}, \cite{Zuo17},
-\cite{TW17}, \cite{LLW26}, \cite{JPW26}, \cite{Fang26}, \cite{KSTZ22}, arXiv listings, and code
-search on GitHub. Not searched: the works citing \cite{Yao17}, \cite{Zuo17} and \cite{KSTZ22}
-one by one; Google Scholar; conference proceedings of 2018--2026 other than through arXiv
-listings.
+earlier in \cite{Butler26}, which we learned of on 2 December 2026, after version~1.0 of this
+note.
+\item Novelty of the bracket: we did not find an earlier certified upper bound for $\OB$. The
+closest works are \cite{Butler26} and \cite{KSTZ22}, compared with this note in the introduction
+and in Section~\ref{sec:kstz}; the other related works are \cite{Yao17}, \cite{Zuo17},
+\cite{TW17}, \cite{LLW26}, \cite{JPW26} and \cite{Fang26}.
 \end{itemize}
 
-\paragraph{How this work was carried out.} This work was carried out by the author with
-extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step
+\paragraph{How this work was carried out.} The modeling work in this paper was carried out by the author with
+the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step
 guidance. The author chose the problem, directed the work at each stage, decided which results
-to pursue, set the standards of verification, and required independent re-derivations, exact
-computations and adversarial readings before a claim was kept. Under that direction the AI
+to pursue and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and
 to draft the text. Each certificate was re-verified
-by an independently written program, and the proofs were checked step by step in independent
-AI-assisted readings; these checks relied on the same AI system and may therefore share blind
+by an independently written program, and every proof was checked step by step a second time
+with AI assistance; these checks relied on the same AI system and may therefore share blind
 spots. The author is responsible for the content and for any errors. The results have not yet
 been peer reviewed.
 
