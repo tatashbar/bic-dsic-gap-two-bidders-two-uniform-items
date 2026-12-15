@@ -54,7 +54,7 @@ The exact revenue-optimal dominant-strategy auction for this test case remains a
 | Explanation of the published value 0.8808 | A floating-point reproduction; that the published run used five levels is an inference, not stated in that paper. |
 | Comparison with the published bound 0.8919 of Jiang, Parkes and Wang | Our lower bound exceeds 0.89195, the largest number that rounds to the printed value, by 0.001650. Their bound is published; it was not recomputed or verified here. |
 | Comparison with the bound 0.882352 claimed in J. Fang's preprint | Conditional on that preprint, which is not peer reviewed; not verified here. |
-| Statements of J. Butler's repository (separation in Lean; OPT_B >= 0.8911490551; OPT_D <= 0.8817556131) | Read on GitHub (commit 5472caf); not verified here. |
+| Statements of J. Butler's repository (separation in Lean; OPT_B >= 0.8911490551; OPT_D <= 0.8817556131) | Stated in that repository at commit 5472caf; not verified here. |
 
 Checks made: every certificate was re-verified by an independently written program, and every proof was checked step by step a second time with AI assistance. These checks relied on the same AI system and may share blind spots. **The paper has not yet been peer reviewed.**
 
