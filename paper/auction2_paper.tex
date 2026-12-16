@@ -57,8 +57,8 @@ revenue-preserving passage from interim to ex-post participation, and a duality 
 stated on the continuum for the upper bound. Strict gaps between the two notions were known for
 finitely supported distributions (Yao; Zuo) and for one family that is uniform on two separated
 intervals (Yao). For the present instance the strict gap was certified earlier, with a proof
-checked in Lean, in a public repository of J.~Butler (files of 26 November 2026), which we
-learned of after version~1.0 of this note and whose files we have not verified. Our certificate of
+checked in Lean, in a public repository of J.~Butler (files of 26 November 2026, commit
+\texttt{5472caf}); its statements are quoted from there and are not verified in this note. Our certificate of
 the gap was obtained independently of it; on the Bayesian side the two constructions are of the
 same kind. What this note adds is the upper bound in
 (i), which that repository does not have, hence a bracket for $\OB$, and a higher certified lower
@@ -120,16 +120,16 @@ be at least $\GapFangBest$; and against the published bound $\Ujpw$ of \cite{JPW
 not recompute, our best auction is ahead by $\GapJpwRound$ even if the printed value has been
 rounded down (Section~\ref{sec:sep}).
 
-\paragraph{Earlier certification of the separation.} After version~1.0 of this note
-(28 November 2026) we learned, on 2 December 2026, of the public repository of J.~Butler
-\cite{Butler26}, whose files were committed on 26 November 2026. For the same instance, and with
+\paragraph{Earlier certification of the separation.} The public repository of J.~Butler
+\cite{Butler26}, whose files were committed on 26 November 2026, before version~1.0 of this
+note (28 November 2026), treats the same instance. With
 the same participation condition on both sides (ex post, with nonnegative payments), it states the
 strict separation $\OB>\OD$ with a proof checked in Lean~4: an explicit Bayesian auction with
 revenue $62105/69984\approx0.887417$, and $\OD\le 2324277/2621440\approx0.886641$, a margin of
 about $7.76\times10^{-4}$. It also states, with exact rational certificates checked by a Python
 program, $\OB\ge 0.8911490551$ and $\OD\le 0.8817556131$. The strict separation for this instance
-was therefore certified there first. We rely on the statements and the description of that
-repository (commit \texttt{5472caf}) and have not verified its files. Relative to it, this note
+was therefore certified there first. The statements of that repository are quoted from its
+files and description at commit \texttt{5472caf}; they are not verified in this note. Relative to it, this note
 adds: the certified upper bound $\OB\le\Ubic$, which that repository does not have, and hence
 the bracket of Theorem~\ref{thm:bracket}; a higher certified lower bound ($\Lbest$ against
 $0.8911490551$); and a certificate of the separation obtained independently. On the Bayesian
@@ -705,7 +705,7 @@ padding, without directed rounding; only the first ($\Ustream$) is exact.
 \item Review: the proofs and programs have been checked with AI assistance and by
 independently written programs only; the results have not yet been peer reviewed.
 \item Priority for the separation: the strict separation for this instance was certified
-earlier in \cite{Butler26}, which we learned of on 2 December 2026, after version~1.0 of this
+earlier in \cite{Butler26}, whose files of 26 November 2026 precede version~1.0 of this
 note.
 \item Novelty of the bracket: we did not find an earlier certified upper bound for $\OB$. The
 closest works are \cite{Butler26} and \cite{KSTZ22}, compared with this note in the introduction
@@ -788,7 +788,7 @@ contributed by Y.~Jiang, D.~Parkes and T.~Wang),
 certificates, and an exact optimal $2\times2$ unit-demand DSIC auction, public repository with
 Lean~4 proofs and exact certificates,
 \url{https://github.com/joe-butler-23/auction-bic-dsic-certificates}, version 5.0.0
-(26 November 2026), commit \texttt{5472caf}; accessed 2 December 2026, files not verified by us.
+(26 November 2026), commit \texttt{5472caf}; statements quoted from there, files not verified in this note.
 
 \bibitem{CDW21} Y.~Cai, N.~R.~Devanur and S.~M.~Weinberg, A duality-based unified approach to
 Bayesian mechanism design, \emph{SIAM Journal on Computing} 50 (2021), no.~3,
