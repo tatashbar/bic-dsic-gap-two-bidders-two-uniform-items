@@ -84,7 +84,7 @@ The paper, the certificates and the other data and text are licensed under Creat
 
 ## How to cite
 
-T. Atashbar, "Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap", version 1.5, 2026. https://doi.org/10.5281/zenodo.24637319
+Atashbar, T. (2026). *Bayesian auctions earn strictly more than dominant-strategy auctions for two bidders and two uniform items: a certified gap.* Version 1.5, December 2026. https://doi.org/10.5281/zenodo.24637319 (all versions); https://github.com/tatashbar/bic-dsic-gap-two-bidders-two-uniform-items.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.
 
